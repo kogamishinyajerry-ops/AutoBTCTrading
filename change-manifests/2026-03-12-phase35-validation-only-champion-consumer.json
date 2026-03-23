@@ -1,0 +1,26 @@
+{
+  "change_id": "2026-03-12-phase35-validation-only-champion-consumer",
+  "created_at": "2026-03-12T20:05:00+08:00",
+  "summary": "Phase 35 lets service_executor consume the current champion challenger in validation-only mode, inject champion metadata into execution_context, and optionally switch to the champion's best preferred regime without replacing the default live path.",
+  "scope": [
+    "backend",
+    "executor",
+    "controlled_deployment"
+  ],
+  "modules_changed": [
+    "backend/service_executor.py",
+    "backend/core/executor.py",
+    "backend/tests_service_executor_profile.py"
+  ],
+  "contracts_changed": [],
+  "breaking_change": false,
+  "requires_restart": [
+    "service_executor"
+  ],
+  "requires_migration": false,
+  "requires_replay": false,
+  "manual_actions": [
+    "Start service_executor with CHAMPION_DEPLOYMENT_MODE=validation_only and CHAMPION_USE_PREFERRED_REGIME=true to activate controlled champion consumption.",
+    "Inspect execution reports to confirm champion_candidate_id and champion_best_preferred_regime are present in execution_context."
+  ]
+}

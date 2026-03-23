@@ -1,0 +1,21 @@
+{
+  "change_id": "2026-03-12-phase46-shadow-terminal-overlay",
+  "created_at": "2026-03-12T23:59:59+08:00",
+  "summary": "Phase 46 upgrades the shadow monitor toward a terminal-style deck by adding on-chart fill markers, candle time labels, a signal-position-pnl timeline, and a risk radar panel.",
+  "scope": ["backend", "reports", "monitoring"],
+  "modules_changed": [
+    "backend/execution/shadow_monitor_deck.py"
+  ],
+  "contracts_changed": [],
+  "breaking_change": false,
+  "requires_restart": [],
+  "requires_migration": false,
+  "requires_replay": false,
+  "manual_actions": [
+    "Refresh the shadow monitor window to view the latest chart overlays and risk radar."
+  ],
+  "agent_read_hint": [
+    "Use the candlestick overlay to see recent fill points directly on price action.",
+    "Use the new timeline panel to correlate signal score, position size, and unrealized pnl."
+  ]
+}

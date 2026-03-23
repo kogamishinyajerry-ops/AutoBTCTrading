@@ -1,0 +1,42 @@
+{
+  "change_id": "2026-03-11-phase5-replay-session",
+  "created_at": "2026-03-11T15:20:00+08:00",
+  "summary": "Upgrade the paper demo into a replay-driven session with tunable fill ratio, timeout, and reprice controls, plus a default scenario that exercises partial fill, reprice, cancel, and flat close.",
+  "scope": ["backend", "tests", "reports"],
+  "modules_changed": [
+    "backend/core/executor.py",
+    "backend/execution/virtual_account.py",
+    "backend/execution/demo_paper_session.py",
+    "backend/tests_virtual_account_replay.py"
+  ],
+  "contracts_changed": [],
+  "breaking_change": false,
+  "requires_restart": [
+    "service_executor"
+  ],
+  "requires_migration": false,
+  "requires_replay": true,
+  "artifacts": [
+    "backend/reports/daily/phase5_replay_ledger_20260311.jsonl",
+    "backend/reports/daily/phase5_replay_ledger_20260311_v2.jsonl",
+    "backend/reports/daily/execution_report_20260311_071600.json",
+    "backend/reports/daily/execution_report_20260311_071600.md",
+    "backend/reports/daily/latest_execution_report.json",
+    "backend/reports/daily/latest_execution_report.md"
+  ],
+  "observations": [
+    "Default replay parameters now produce accepted_orders=3, fill_events=2, canceled_orders=2, rejected_orders=0, reprice_events=1, final_net_amount=0.0.",
+    "Increasing fill_ratio_per_tick from 0.2 to 0.5 increases final_equity on the same replay path.",
+    "Increasing order_timeout_sec from 0.01 to 0.05 suppresses the timeout-driven reprice and cancel path in the default scenario.",
+    "Increasing max_reprice_attempts from 1 to 2 increases accepted orders and reprice events while reducing fill_rate on the same scenario."
+  ],
+  "manual_actions": [
+    "Use the replay session as the baseline before touching executor timing in live-like tests.",
+    "Keep order_timeout_sec near 0.01 if you want the default scenario to exercise timeout reprice and cancel logic.",
+    "Start future tuning from fill_ratio_per_tick=0.3, order_timeout_sec=0.01, max_reprice_attempts=1."
+  ],
+  "agent_read_hint": [
+    "Read backend/execution/virtual_account.py first for the replay engine and default scenario.",
+    "Then inspect backend/tests_virtual_account_replay.py for the expected event path and summary semantics."
+  ]
+}

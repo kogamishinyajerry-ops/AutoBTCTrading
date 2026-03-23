@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AutoBTCTrading Brain Signal",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "type",
+    "timestamp",
+    "signal_score",
+    "current_price",
+    "orderbook",
+    "explanation",
+    "rationale"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "description": "Version of the brain signal payload contract."
+    },
+    "type": {
+      "type": "string",
+      "enum": ["tick", "replay", "manual"]
+    },
+    "timestamp": {
+      "type": "number"
+    },
+    "signal_score": {
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": 1.0
+    },
+    "current_price": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "orderbook": {
+      "type": "object",
+      "required": ["bids", "asks"],
+      "properties": {
+        "bids": {
+          "type": "array"
+        },
+        "asks": {
+          "type": "array"
+        }
+      },
+      "additionalProperties": true
+    },
+    "ohlcv": {
+      "type": "object"
+    },
+    "explanation": {
+      "type": "string"
+    },
+    "rationale": {
+      "type": "string"
+    },
+    "orderbook_source": {
+      "type": "string"
+    },
+    "telemetry": {
+      "type": "object"
+    },
+    "model_version": {
+      "type": "string"
+    },
+    "feature_version": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,39 @@
+{
+  "change_id": "2026-03-11-phase14-baseline-tightening",
+  "created_at": "2026-03-11T15:45:00+08:00",
+  "summary": "Phase 14 baseline tightening: add no-reprice baseline candidates to the replay grid, make conservative baseline recommendations explicitly prefer zero reprice paths, and make long paper validation consume per-regime replay recommendations.",
+  "scope": [
+    "backend",
+    "reports",
+    "sync-state"
+  ],
+  "modules_changed": [
+    "backend/execution/replay_grid_report.py",
+    "backend/execution/long_paper_validation.py",
+    "backend/tests_replay_grid_logic.py",
+    "backend/tests_replay_grid_report.py",
+    "backend/tests_long_paper_validation.py"
+  ],
+  "contracts_changed": [],
+  "breaking_change": false,
+  "requires_restart": [
+    "service_executor"
+  ],
+  "requires_migration": false,
+  "requires_replay": false,
+  "manual_actions": [
+    "Restart service_executor so it reloads the updated latest_replay_grid_report.json and applies the tighter baseline recommendation.",
+    "Use the new long validation artifact to confirm baseline stays on a zero-reprice path under the conservative profile."
+  ],
+  "agent_read_hint": [
+    "Read backend/execution/replay_grid_report.py for the new baseline conservative scoring and parameter candidates.",
+    "Read backend/execution/long_paper_validation.py for the switch from hardcoded parameters to per-regime replay recommendations."
+  ],
+  "artifacts": [
+    "backend/reports/daily/replay_grid_report_20260311_153526.json",
+    "backend/reports/daily/latest_replay_grid_report.json",
+    "backend/reports/daily/phase14_long_validation_tight_baseline_20260311.jsonl",
+    "backend/reports/daily/latest_execution_report.json",
+    "backend/reports/daily/latest_execution_report.md"
+  ]
+}

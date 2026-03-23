@@ -1,0 +1,40 @@
+{
+  "change_id": "2026-03-11-phase6-replay-regime-grid",
+  "created_at": "2026-03-11T15:40:00+08:00",
+  "summary": "Expand the replay baseline into multiple market regimes and generate a parameter-grid comparison table across return, fill rate, cancel rate, and reprice events.",
+  "scope": ["backend", "tests", "reports"],
+  "modules_changed": [
+    "backend/execution/virtual_account.py",
+    "backend/execution/replay_grid_report.py",
+    "backend/tests_virtual_account_replay.py",
+    "backend/tests_replay_grid_report.py"
+  ],
+  "contracts_changed": [],
+  "breaking_change": false,
+  "requires_restart": [
+    "service_executor"
+  ],
+  "requires_migration": false,
+  "requires_replay": true,
+  "artifacts": [
+    "backend/reports/daily/replay_grid_report_20260311_073215.json",
+    "backend/reports/daily/replay_grid_report_20260311_073215.md",
+    "backend/reports/daily/latest_replay_grid_report.json",
+    "backend/reports/daily/latest_replay_grid_report.md"
+  ],
+  "observations": [
+    "Trending breakout is profitable across the tested grid and benefits most from higher fill_ratio_per_tick.",
+    "Choppy reversal is loss-making across the tested grid and degrades as fill_ratio_per_tick increases.",
+    "Raising order_timeout_sec from 0.01 to 0.05 suppresses reprices in baseline and trending regimes, improving fill_rate and lowering cancel_rate in those scenarios.",
+    "Raising max_reprice_attempts from 1 to 2 increases reprice events and typically lowers fill_rate without improving return on the tested scenarios."
+  ],
+  "manual_actions": [
+    "Use the replay grid before changing live-like executor defaults.",
+    "Treat higher fill_ratio_per_tick as trend-friendly but chop-hostile until a broader regime library proves otherwise.",
+    "Prefer max_reprice_attempts=1 as the default until multi-day replays show a clear benefit from extra reprices."
+  ],
+  "agent_read_hint": [
+    "Read backend/execution/virtual_account.py for the regime library and grid runner.",
+    "Then inspect backend/execution/replay_grid_report.py for the comparison-table output path."
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AutoBTCTrading Execution Report",
+  "type": "object",
+  "required": [
+    "event_type",
+    "timestamp",
+    "order",
+    "position"
+  ],
+  "properties": {
+    "event_type": {
+      "type": "string",
+      "enum": ["accepted", "open", "fill", "canceled", "rejected"]
+    },
+    "timestamp": {
+      "type": "number"
+    },
+    "order": {
+      "type": "object",
+      "required": ["order_id", "status", "symbol", "side", "price", "amount"],
+      "properties": {
+        "order_id": { "type": "string" },
+        "client_order_id": { "type": ["string", "null"] },
+        "status": { "type": "string" },
+        "symbol": { "type": "string" },
+        "side": { "type": "string" },
+        "price": { "type": "number" },
+        "amount": { "type": "number" },
+        "filled_amount": { "type": "number" },
+        "remaining_amount": { "type": "number" },
+        "avg_fill_price": { "type": "number" },
+        "reason": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "fill": {
+      "type": "object"
+    },
+    "position": {
+      "type": "object",
+      "required": ["cash_balance", "equity", "net_amount"],
+      "properties": {
+        "cash_balance": { "type": "number" },
+        "equity": { "type": "number" },
+        "market_value": { "type": "number" },
+        "unrealized_pnl": { "type": "number" },
+        "realized_pnl": { "type": "number" },
+        "net_amount": { "type": "number" },
+        "avg_entry_price": { "type": "number" }
+      },
+      "additionalProperties": true
+    },
+    "reason": {
+      "type": "string"
+    },
+    "signal_score": {
+      "type": "number"
+    },
+    "explanation": {
+      "type": "string"
+    },
+    "rationale": {
+      "type": "string"
+    },
+    "deployment_profile": {
+      "type": "string"
+    },
+    "execution_regime": {
+      "type": "string"
+    },
+    "execution_context": {
+      "type": "object",
+      "properties": {
+        "deployment_profile": { "type": "string" },
+        "execution_regime": { "type": "string" },
+        "fill_ratio_per_tick": { "type": "number" },
+        "order_timeout_sec": { "type": "number" },
+        "max_reprice_attempts": { "type": "integer" }
+      },
+      "additionalProperties": true
+    },
+    "lifecycle": {
+      "type": "object"
+    },
+    "mark_to_market": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,35 @@
+{
+  "change_id": "2026-03-12-phase22-split-ops-dashboard",
+  "created_at": "2026-03-12T10:35:00+08:00",
+  "summary": "Phase 22 split ops cockpit: separate live and validation operations dashboards so long-running live ledger health and latest validation health are no longer mixed into a single status.",
+  "scope": [
+    "backend",
+    "reports",
+    "sync-state"
+  ],
+  "modules_changed": [
+    "backend/execution/ops_dashboard.py",
+    "backend/tests_ops_dashboard.py"
+  ],
+  "contracts_changed": [],
+  "breaking_change": false,
+  "requires_restart": [],
+  "requires_migration": false,
+  "requires_replay": false,
+  "manual_actions": [
+    "Use latest_live_ops_dashboard.md for current live health and latest_validation_ops_dashboard.md for controlled validation health.",
+    "Stop interpreting latest_ops_dashboard.md as a single-source health verdict; it is now an index across the two views."
+  ],
+  "agent_read_hint": [
+    "Read backend/execution/ops_dashboard.py for the split live/validation view logic.",
+    "Inspect backend/reports/daily/latest_live_ops_dashboard.md and backend/reports/daily/latest_validation_ops_dashboard.md together."
+  ],
+  "artifacts": [
+    "backend/reports/daily/latest_ops_dashboard.json",
+    "backend/reports/daily/latest_ops_dashboard.md",
+    "backend/reports/daily/latest_live_ops_dashboard.json",
+    "backend/reports/daily/latest_live_ops_dashboard.md",
+    "backend/reports/daily/latest_validation_ops_dashboard.json",
+    "backend/reports/daily/latest_validation_ops_dashboard.md"
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "change_id": "2026-03-12-phase23-evolution-challenger-registry",
+  "created_at": "2026-03-12T12:15:00+08:00",
+  "summary": "Phase 23 makes service_evolution challenger-first: evolution cycles now publish and persist challenger candidates before any optional promotion, instead of hot-reloading the live brain by default.",
+  "scope": [
+    "backend",
+    "ml",
+    "sync-state"
+  ],
+  "modules_changed": [
+    "backend/service_evolution.py",
+    "backend/tests_service_evolution.py"
+  ],
+  "contracts_changed": [],
+  "breaking_change": false,
+  "requires_restart": [],
+  "requires_migration": false,
+  "requires_replay": false,
+  "manual_actions": [
+    "Start service_evolution only when you want challenger generation; it is still not running by default.",
+    "Review challenger candidates in backend/model_registry/challenger_candidates.jsonl before enabling any promotion to nexus:brain:config.",
+    "Set EVOLUTION_AUTO_PROMOTE=true only in controlled validation workflows, not by default."
+  ],
+  "agent_read_hint": [
+    "Read backend/service_evolution.py for candidate publishing and registry append behavior.",
+    "Inspect backend/tests_service_evolution.py to see the challenger-first contract and auto-promote guardrail."
+  ],
+  "artifacts": [
+    "backend/model_registry/challenger_candidates.jsonl"
+  ],
+  "verification": {
+    "tests": [
+      "pytest -q D:\\ydj\\AutoBTCTrading\\backend\\tests_service_evolution.py"
+    ],
+    "status": "passed"
+  }
+}

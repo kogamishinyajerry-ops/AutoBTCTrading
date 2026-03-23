@@ -1,0 +1,46 @@
+{
+  "change_id": "2026-03-11-phase1-execution-closure",
+  "created_at": "2026-03-11T13:50:00+08:00",
+  "summary": "Phase 1 execution-closure fix to carry orderbook through market_data, normalize rationale, reject empty-orderbook trades, and place maker-safe entry prices.",
+  "scope": [
+    "backend",
+    "contracts",
+    "tests"
+  ],
+  "modules_changed": [
+    "backend/service_ingestion.py",
+    "backend/service_brain.py",
+    "backend/service_executor.py",
+    "backend/core/executor.py",
+    "backend/tests_paper_execution.py",
+    "contracts/brain_signal.schema.json",
+    "contracts/redis_channels.json"
+  ],
+  "contracts_changed": [
+    "contracts/brain_signal.schema.json",
+    "contracts/redis_channels.json"
+  ],
+  "breaking_change": true,
+  "requires_restart": [
+    "service_ingestion",
+    "service_brain",
+    "service_executor",
+    "service_storage"
+  ],
+  "requires_migration": false,
+  "requires_replay": true,
+  "manual_actions": [
+    "Restart the ingestion, brain, executor, and storage services.",
+    "Run paper execution tests and regenerate ledger reports before trusting runtime metrics."
+  ],
+  "agent_read_hint": [
+    "Read backend/service_ingestion.py and backend/service_brain.py together because payload propagation changed.",
+    "Inspect backend/core/executor.py before interpreting new paper-broker behavior.",
+    "Use backend/tests_paper_execution.py as the minimum regression gate."
+  ],
+  "expected_outcome": [
+    "Executor receives non-empty orderbook data on first execution pass.",
+    "Rationale is available under a single field name across brain, executor, and storage.",
+    "Entry pricing no longer starts from a value that immediately violates post-only constraints."
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "change_id": "2026-03-11-phase13-regime-switch-guardrails",
+  "created_at": "2026-03-11T18:40:00+08:00",
+  "summary": "Phase 13 regime guardrails: add cooldown and confirmation gates to brain-driven execution_regime switching so baseline and choppy_reversal boundary noise does not immediately dirty executor behavior.",
+  "scope": [
+    "backend",
+    "sync-state"
+  ],
+  "modules_changed": [
+    "backend/execution/regime_policy.py",
+    "backend/service_brain.py",
+    "backend/tests_regime_policy.py"
+  ],
+  "contracts_changed": [],
+  "breaking_change": false,
+  "requires_restart": [
+    "service_brain"
+  ],
+  "requires_migration": false,
+  "requires_replay": true,
+  "manual_actions": [
+    "Restart service_brain so it picks up EXECUTION_REGIME_COOLDOWN_SEC and EXECUTION_REGIME_CONFIRM_TICKS.",
+    "Run a fresh paper validation and inspect whether baseline and choppy_reversal switches become less frequent under live market noise."
+  ],
+  "agent_read_hint": [
+    "Read backend/execution/regime_policy.py for the new RegimeSwitchController.",
+    "Read backend/service_brain.py for the integration and environment variables.",
+    "Read backend/tests_regime_policy.py for the expected switching behavior."
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "change_id": "2026-03-12-phase33-vwap-promotion-candidate",
+  "created_at": "2026-03-12T13:32:00+08:00",
+  "summary": "Phase 33 reruns validation for challenger-20260312013110 under the family-aware policy and confirms that the vwap_reversion candidate now passes both global_status and family_fit_status with a positive long-session equity result.",
+  "scope": [
+    "validation_registry",
+    "model_registry",
+    "promotion_decision"
+  ],
+  "modules_changed": [],
+  "contracts_changed": [],
+  "breaking_change": false,
+  "requires_restart": [],
+  "requires_migration": false,
+  "requires_replay": false,
+  "manual_actions": [
+    "Review challenger-20260312013110 as the first promotion-ready candidate under the family-aware validation policy.",
+    "Decide whether to keep it as a champion challenger, run a confirmation replay, or allow controlled promotion into the next deployment stage."
+  ],
+  "agent_read_hint": [
+    "Read backend/model_registry/challenger_validations.jsonl for the newest challenger-20260312013110 row.",
+    "Inspect backend/reports/daily/challenger_validation_challenger-20260312013110.jsonl for the supporting long-session evidence."
+  ],
+  "validation": {
+    "command": "python D:\\ydj\\AutoBTCTrading\\backend\\execution\\challenger_validation.py --candidate-id challenger-20260312013110 --candidate-registry-path D:\\ydj\\AutoBTCTrading\\backend\\model_registry\\challenger_candidates.jsonl --validation-registry-path D:\\ydj\\AutoBTCTrading\\backend\\model_registry\\challenger_validations.jsonl --output-dir D:\\ydj\\AutoBTCTrading\\backend\\reports\\daily --deployment-profile conservative --cycles 8 --replay-grid-report-path D:\\ydj\\AutoBTCTrading\\backend\\reports\\daily\\latest_replay_grid_report.json",
+    "outcome": {
+      "candidate_id": "challenger-20260312013110",
+      "status": "passed",
+      "global_status": "passed",
+      "family_fit_status": "passed",
+      "final_equity": 100003.417426,
+      "preferred_final_equity": 100005.09930366,
+      "best_preferred_regime": "range_reversion"
+    }
+  }
+}

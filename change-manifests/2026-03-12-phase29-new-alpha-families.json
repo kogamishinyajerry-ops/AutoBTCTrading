@@ -1,0 +1,49 @@
+{
+  "change_id": "2026-03-12-phase29-new-alpha-families",
+  "created_at": "2026-03-12T17:40:00+08:00",
+  "summary": "Phase 29 expands alpha search with vwap_reversion and donchian_breakout, then runs a five-family challenger batch. The new batch shows vwap_reversion and bollinger_reversion can pass candidate-specific backtests, while the paper-validation equity floor still fails uniformly, exposing a remaining gap between strategy validation and execution-path validation.",
+  "scope": [
+    "backend",
+    "ml",
+    "validation",
+    "sync-state"
+  ],
+  "modules_changed": [
+    "research/backtester.py",
+    "research/ai_trainer.py",
+    "backend/service_evolution.py",
+    "backend/tests_service_evolution.py"
+  ],
+  "contracts_changed": [],
+  "breaking_change": false,
+  "requires_restart": [],
+  "requires_migration": false,
+  "requires_replay": false,
+  "manual_actions": [
+    "Do not promote any phase29 challenger yet; the long paper validation path still fails equity_floor_pass uniformly across candidates.",
+    "Prioritize wiring challenger parameters into the long paper validation path so strategy-positive challengers like vwap_reversion are not blocked by an execution-only validation ledger.",
+    "Use vwap_reversion and bollinger_reversion as the leading families for the next integration pass; macd and donchian_breakout remain clearly negative."
+  ],
+  "agent_read_hint": [
+    "Inspect backend/model_registry/challenger_validations.jsonl for the latest five-family batch and compare strategy_backtest against validation.summary.",
+    "Read research/backtester.py for the new vwap_reversion and donchian_breakout strategy branches."
+  ],
+  "artifacts": [
+    "backend/model_registry/challenger_candidates.jsonl",
+    "backend/model_registry/challenger_validations.jsonl",
+    "backend/reports/daily/challenger_validation_challenger-20260312011436.jsonl",
+    "backend/reports/daily/challenger_validation_challenger-20260312011427.jsonl"
+  ],
+  "verification": {
+    "commands": [
+      "python D:\\ydj\\AutoBTCTrading\\backend\\service_evolution.py --batch-count 5 --diversify-families",
+      "python D:\\ydj\\AutoBTCTrading\\backend\\execution\\challenger_validation.py --latest-n 5 --candidate-registry-path D:\\ydj\\AutoBTCTrading\\backend\\model_registry\\challenger_candidates.jsonl --validation-registry-path D:\\ydj\\AutoBTCTrading\\backend\\model_registry\\challenger_validations.jsonl --output-dir D:\\ydj\\AutoBTCTrading\\backend\\reports\\daily --deployment-profile conservative --cycles 8 --replay-grid-report-path D:\\ydj\\AutoBTCTrading\\backend\\reports\\daily\\latest_replay_grid_report.json"
+    ],
+    "status": "completed_with_strategy_execution_gap_found",
+    "notes": [
+      "vwap_reversion backtest: total_return_pct 9.07, sharpe 16.19, but long validation still failed equity_floor_pass.",
+      "bollinger_reversion backtest: total_return_pct 1.81, sharpe 3.95, but long validation still failed equity_floor_pass.",
+      "This indicates the next blocker is validation-path integration, not raw alpha family search."
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "change_id": "2026-03-12-phase39-extended-validation-ready",
+  "created_at": "2026-03-12T22:55:00+08:00",
+  "summary": "Promote the vwap_reversion champion to extended_validation_ready after the validation-only cluster produced runtime baseline coverage, positive session PnL, and zero-reprice execution evidence.",
+  "scope": [
+    "backend",
+    "model_registry",
+    "sync-state"
+  ],
+  "modules_changed": [
+    "backend/execution/challenger_promotion.py",
+    "backend/reports/daily/latest_champion_readiness_report.json",
+    "backend/model_registry/current_champion_candidate.json",
+    "backend/model_registry/promotion_registry.jsonl",
+    "sync-state/latest_change.json",
+    "sync-state/version_manifest.json",
+    "sync-state/pending_actions.json"
+  ],
+  "contracts_changed": [],
+  "breaking_change": false,
+  "requires_restart": [],
+  "requires_migration": false,
+  "requires_replay": false,
+  "manual_actions": [
+    "Keep the validation-only cluster running while deciding the next rollout stage.",
+    "Use the readiness report and current champion snapshot together when planning the next deployment mode."
+  ],
+  "agent_read_hint": [
+    "Read backend/model_registry/current_champion_candidate.json to see the new promotion_stage and readiness_snapshot.",
+    "The current champion has passed validation and readiness; the next decision is rollout design, not more candidate search.",
+    "No service restart is required for this metadata-only promotion."
+  ],
+  "runtime_state": {
+    "candidate_id": "challenger-20260312013110",
+    "promotion_stage": "extended_validation_ready",
+    "deployment_profile": "conservative",
+    "readiness_status": "ready_for_extended_validation",
+    "current_champion_path": "backend/model_registry/current_champion_candidate.json"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "change_id": "2026-03-11-phase12-long-validation-reporting",
+  "created_at": "2026-03-11T18:10:00+08:00",
+  "summary": "Phase 12 reporting and validation: group ledger and daily reports by deployment_profile and execution_regime, and add a long-duration paper validation entrypoint.",
+  "scope": [
+    "backend",
+    "reports",
+    "sync-state"
+  ],
+  "modules_changed": [
+    "backend/execution/ledger_report.py",
+    "backend/execution/daily_report_job.py",
+    "backend/execution/long_paper_validation.py",
+    "backend/tests_ledger_report.py",
+    "backend/tests_daily_report_job.py",
+    "backend/tests_long_paper_validation.py"
+  ],
+  "contracts_changed": [],
+  "breaking_change": false,
+  "requires_restart": [],
+  "requires_migration": false,
+  "requires_replay": true,
+  "manual_actions": [
+    "Run the long-duration paper validation entrypoint and review grouped report output by deployment_profile and execution_regime.",
+    "Use the grouped breakdown to decide whether choppy_reversal should stay enabled under the conservative profile."
+  ],
+  "agent_read_hint": [
+    "Read sync-state/latest_change.json first.",
+    "Inspect backend/execution/long_paper_validation.py for the new validation entrypoint.",
+    "Inspect backend/execution/ledger_report.py and backend/execution/daily_report_job.py for grouped reporting output."
+  ],
+  "artifacts": [
+    "backend/reports/daily/phase12_long_validation_20260311.jsonl",
+    "backend/reports/daily/latest_execution_report.json",
+    "backend/reports/daily/latest_execution_report.md"
+  ]
+}

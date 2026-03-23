@@ -1,0 +1,37 @@
+{
+  "change_id": "2026-03-11-phase8-dual-recommenders",
+  "created_at": "2026-03-11T16:35:00+08:00",
+  "summary": "Add aggressive and conservative recommendation policies to the replay grid report so each regime now has two parameter suggestions with different risk preferences.",
+  "scope": ["backend", "tests", "reports"],
+  "modules_changed": [
+    "backend/execution/replay_grid_report.py",
+    "backend/tests_replay_grid_logic.py",
+    "backend/tests_replay_grid_report.py"
+  ],
+  "contracts_changed": [],
+  "breaking_change": false,
+  "requires_restart": [
+    "service_executor"
+  ],
+  "requires_migration": false,
+  "requires_replay": true,
+  "artifacts": [
+    "backend/reports/daily/replay_grid_report_20260311_082515.json",
+    "backend/reports/daily/replay_grid_report_20260311_082515.md",
+    "backend/reports/daily/latest_replay_grid_report.json",
+    "backend/reports/daily/latest_replay_grid_report.md"
+  ],
+  "observations": [
+    "Aggressive recommendations remain return-first and choose higher fill_ratio settings in baseline, trending_breakout, and range_reversion.",
+    "Conservative recommendations prefer lower cancel_rate, lower reprice_events, and higher fill_rate, which shifts baseline and trending_breakout to timeout=0.05 and fill_ratio=0.30.",
+    "Choppy reversal remains loss-making under both policies, but the conservative view now explicitly chooses the cleaner execution path."
+  ],
+  "manual_actions": [
+    "Decide whether downstream consumers should read aggressive or conservative recommendations by default.",
+    "If neither policy is sufficient, add a third balanced policy instead of overloading the existing two."
+  ],
+  "agent_read_hint": [
+    "Read backend/execution/replay_grid_report.py for the policy scoring logic.",
+    "Then inspect backend/reports/daily/latest_replay_grid_report.md to compare the rendered aggressive and conservative summaries."
+  ]
+}

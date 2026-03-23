@@ -1,0 +1,142 @@
+{
+  "candidate_context": {
+    "best_strategy": "vwap_reversion",
+    "parameters": {
+      "emaWeight": 35,
+      "fast_window": 32,
+      "oibWeight": 65,
+      "slow_window": 100,
+      "strategy_type": "vwap_reversion",
+      "vwap_threshold": 0.0059719823859914235
+    },
+    "source": "service_evolution:vwap_reversion"
+  },
+  "candidate_id": "challenger-20260312013110",
+  "deployment_profile": "conservative",
+  "promoted_at": "2026-03-12T06:54:05.775115+00:00",
+  "promotion_stage": "extended_validation_ready",
+  "readiness_snapshot": {
+    "baseline_summary": {
+      "accepted_orders": 22,
+      "cancel_rate": 0.0,
+      "canceled_orders": 0,
+      "events": 121,
+      "fill_events": 77,
+      "fill_rate": 1.0,
+      "filled_orders": 22,
+      "final_equity": 102350.81019751,
+      "final_net_amount": -66.47719339,
+      "latest_timestamp": 1773298339.3872142,
+      "max_reprice_count": 0,
+      "orders_seen": 22,
+      "rejected_orders": 0,
+      "reprice_events": 0,
+      "timeout_cancels": 0,
+      "total_fees": 14.633001606531016
+    },
+    "candidate_id": "challenger-20260312013110",
+    "checks": {
+      "baseline_runtime_seen": true,
+      "baseline_zero_reprice": true,
+      "candidate_match": true,
+      "cluster_healthy": true,
+      "no_rejections": true,
+      "non_negative_session_pnl": true,
+      "preferred_regime_seen": true
+    },
+    "deployment_profile": "conservative",
+    "generated_at": "2026-03-12T06:53:29.968086+00:00",
+    "health_snapshot": {
+      "expected_candidate_id": "challenger-20260312013110",
+      "expected_preferred_regime": "range_reversion",
+      "healthy": true,
+      "latest_ledger_event_type": "fill",
+      "latest_ledger_timestamp": 1773297967.2334087,
+      "ledger_path": "D:\\ydj\\AutoBTCTrading\\backend\\reports\\daily\\validation_only_execution_ledger.jsonl",
+      "mode": "validation_only_champion_cluster",
+      "observed_candidate_id": "challenger-20260312013110",
+      "observed_execution_regime": "range_reversion",
+      "observed_mode": "validation_only",
+      "service_count": 4,
+      "started_at": 1773297320.5735362,
+      "status": "ok"
+    },
+    "preferred_regime": "range_reversion",
+    "preferred_regime_summary": {
+      "accepted_orders": 272,
+      "cancel_rate": 0.0,
+      "canceled_orders": 0,
+      "events": 1176,
+      "fill_events": 632,
+      "fill_rate": 1.0,
+      "filled_orders": 272,
+      "final_equity": 100994.99311564,
+      "final_net_amount": -65.42356177,
+      "latest_timestamp": 1773298273.1615925,
+      "max_reprice_count": 0,
+      "orders_seen": 272,
+      "rejected_orders": 0,
+      "reprice_events": 0,
+      "timeout_cancels": 0,
+      "total_fees": 199.8056569983012
+    },
+    "readiness_status": "ready_for_extended_validation",
+    "session_equity_delta": 2556.623395610004,
+    "session_summary": {
+      "accepted_orders": 294,
+      "cancel_rate": 0.0,
+      "canceled_orders": 0,
+      "events": 1297,
+      "fill_events": 709,
+      "fill_rate": 1.0,
+      "filled_orders": 294,
+      "final_equity": 102350.81019751,
+      "final_net_amount": -66.47719339,
+      "latest_timestamp": 1773298339.3872142,
+      "max_reprice_count": 0,
+      "orders_seen": 294,
+      "rejected_orders": 0,
+      "reprice_events": 0,
+      "timeout_cancels": 0,
+      "total_fees": 214.4386586048322
+    },
+    "strategy_type": "vwap_reversion"
+  },
+  "validation_snapshot": {
+    "family_fit_status": "passed",
+    "family_summary": {
+      "best_preferred_regime": "range_reversion",
+      "preferred_cancel_rate": 0.0,
+      "preferred_fill_rate": 0.5,
+      "preferred_final_equity": 100005.09930366,
+      "preferred_regime_count": 2,
+      "preferred_regimes": [
+        "baseline",
+        "range_reversion"
+      ],
+      "preferred_reprice_events": 0
+    },
+    "global_status": "passed",
+    "status": "passed",
+    "summary": {
+      "cancel_rate": 0.125,
+      "final_equity": 100003.417426,
+      "final_net_amount": 0.0,
+      "reprice_events": 0
+    },
+    "validation_plan": {
+      "cycles": 12,
+      "preferred_regimes": [
+        "baseline",
+        "range_reversion"
+      ],
+      "regimes": [
+        "baseline",
+        "range_reversion",
+        "baseline",
+        "trending_breakout"
+      ],
+      "strategy_type": "vwap_reversion"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "change_id": "2026-03-12-phase44-shadow-visual-trading-deck",
+  "created_at": "2026-03-12T23:59:30+08:00",
+  "summary": "Phase 44 adds a richer shadow trading deck with auto-refreshing candlesticks, EMA and VWAP overlays, position and PnL pulse charts, and a decision-flow view, and routes the one-click launcher to the new deck generator.",
+  "scope": ["backend", "reports", "monitoring"],
+  "modules_changed": [
+    "backend/execution/shadow_monitor_deck.py",
+    "open_shadow_monitor_window.py"
+  ],
+  "contracts_changed": [],
+  "breaking_change": false,
+  "requires_restart": [],
+  "requires_migration": false,
+  "requires_replay": false,
+  "manual_actions": [
+    "Run open_shadow_monitor_window.py to regenerate the HTML deck and open it in the browser."
+  ],
+  "agent_read_hint": [
+    "Read shadow_monitor_deck.py for the new visual layout and chart derivations.",
+    "Use the refreshed latest_shadow_monitor_window.html rather than the legacy status-only panel."
+  ]
+}

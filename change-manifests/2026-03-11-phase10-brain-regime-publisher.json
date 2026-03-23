@@ -1,0 +1,33 @@
+{
+  "change_id": "2026-03-11-phase10-brain-regime-publisher",
+  "created_at": "2026-03-11T17:10:00+08:00",
+  "summary": "Add a lightweight market-regime policy to service_brain so it can infer execution_regime from recent closes and publish runtime config updates for service_executor.",
+  "scope": ["backend", "tests"],
+  "modules_changed": [
+    "backend/execution/regime_policy.py",
+    "backend/service_brain.py",
+    "backend/tests_regime_policy.py"
+  ],
+  "contracts_changed": [],
+  "breaking_change": false,
+  "requires_restart": [
+    "service_brain",
+    "service_executor"
+  ],
+  "requires_migration": false,
+  "requires_replay": true,
+  "manual_actions": [
+    "Restart service_brain and service_executor.",
+    "Keep DEPLOYMENT_PROFILE set on service_brain as well if you want brain-published config to preserve the intended recommendation policy.",
+    "Watch nexus:brain:config traffic and confirm execution_regime changes are only published on regime transitions."
+  ],
+  "observations": [
+    "service_brain now infers baseline, trending_breakout, choppy_reversal, or range_reversion from recent closes.",
+    "service_brain publishes execution_regime plus deployment_profile to nexus:brain:config when the inferred regime changes.",
+    "service_executor already consumes those fields, so the end-to-end auto-switch path is now connected."
+  ],
+  "agent_read_hint": [
+    "Read backend/execution/regime_policy.py first for the classification heuristic.",
+    "Then inspect backend/service_brain.py for the publish-on-change integration."
+  ]
+}

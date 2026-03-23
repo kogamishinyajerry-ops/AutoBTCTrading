@@ -1,0 +1,25 @@
+{
+  "change_id": "2026-03-12-phase17-baseline-alert-diff",
+  "created_at": "2026-03-12T09:20:00+08:00",
+  "summary": "Phase 17 alert detail: include a previous-report diff for conservative baseline degradation so ALERT notifications show status, reprice, cancel-rate, and equity drift against the last daily report.",
+  "scope": [
+    "backend",
+    "sync-state"
+  ],
+  "modules_changed": [
+    "backend/execution/daily_report_job.py",
+    "backend/tests_daily_report_job.py"
+  ],
+  "contracts_changed": [],
+  "breaking_change": false,
+  "requires_restart": [],
+  "requires_migration": false,
+  "requires_replay": false,
+  "manual_actions": [
+    "Review the next degraded baseline notification and confirm it shows the previous-report delta block."
+  ],
+  "agent_read_hint": [
+    "Read backend/execution/daily_report_job.py for the previous-report diff loader and formatter.",
+    "Read backend/tests_daily_report_job.py for the degraded baseline diff coverage."
+  ]
+}

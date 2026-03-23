@@ -1,0 +1,7 @@
+{
+  "consumer": "antigravity",
+  "last_seen_change_id": "2026-03-11-antigravity-sync-layer",
+  "last_seen_at": "2026-03-11T12:00:00+08:00",
+  "acknowledged_actions": [],
+  "notes": "Copy this file per consumer if you want to track whether a tool or agent has consumed the latest change manifest."
+}

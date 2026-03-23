@@ -1,0 +1,42 @@
+{
+  "change_id": "2026-03-12-phase26-validation-aligned-evolution-batch",
+  "created_at": "2026-03-12T15:05:00+08:00",
+  "summary": "Phase 26 aligns evolution scoring more closely with validation gates and adds batch challenger generation plus batch validation so the system can compare multiple challengers instead of promoting from a single run.",
+  "scope": [
+    "backend",
+    "ml",
+    "validation",
+    "sync-state"
+  ],
+  "modules_changed": [
+    "research/ai_trainer.py",
+    "backend/service_evolution.py",
+    "backend/execution/challenger_validation.py",
+    "backend/tests_service_evolution.py",
+    "backend/tests_challenger_validation.py"
+  ],
+  "contracts_changed": [],
+  "breaking_change": false,
+  "requires_restart": [],
+  "requires_migration": false,
+  "requires_replay": false,
+  "manual_actions": [
+    "Use python backend/service_evolution.py --batch-count N to generate multiple challenger candidates sequentially.",
+    "Use python backend/execution/challenger_validation.py --latest-n N --only-unvalidated to validate only the newest unvalidated challengers.",
+    "Treat evolution best_value as a validation-aligned composite score, not a pure Sharpe score."
+  ],
+  "agent_read_hint": [
+    "Read research/ai_trainer.py for the new composite optimization score that penalizes negative return, drawdown, and too-few trades.",
+    "Read backend/execution/challenger_validation.py for batch candidate selection and unvalidated-only validation flow."
+  ],
+  "artifacts": [
+    "backend/model_registry/challenger_candidates.jsonl",
+    "backend/model_registry/challenger_validations.jsonl"
+  ],
+  "verification": {
+    "tests": [
+      "pytest -q D:\\ydj\\AutoBTCTrading\\backend\\tests_service_evolution.py D:\\ydj\\AutoBTCTrading\\backend\\tests_challenger_validation.py D:\\ydj\\AutoBTCTrading\\backend\\tests_long_paper_validation.py"
+    ],
+    "status": "passed"
+  }
+}

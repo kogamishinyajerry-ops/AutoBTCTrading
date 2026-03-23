@@ -1,0 +1,28 @@
+{
+  "change_id": "2026-03-12-phase19-runtime-alert-cooldown",
+  "created_at": "2026-03-12T09:50:00+08:00",
+  "summary": "Phase 19 runtime alert throttling: add a cooldown window to conservative baseline execution alerts so extreme noisy periods do not emit repeated alerts within the same minute.",
+  "scope": [
+    "backend",
+    "sync-state"
+  ],
+  "modules_changed": [
+    "backend/service_executor.py",
+    "backend/tests_service_executor_alerts.py"
+  ],
+  "contracts_changed": [],
+  "breaking_change": false,
+  "requires_restart": [
+    "service_executor"
+  ],
+  "requires_migration": false,
+  "requires_replay": false,
+  "manual_actions": [
+    "Restart service_executor so BASELINE_ALERT_COOLDOWN_SEC becomes active.",
+    "Tune BASELINE_ALERT_COOLDOWN_SEC if runtime alerting is still too noisy or too slow."
+  ],
+  "agent_read_hint": [
+    "Read backend/service_executor.py for the baseline alert cooldown window.",
+    "Read backend/tests_service_executor_alerts.py for the cooldown coverage."
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "change_id": "2026-03-12-phase31-family-aware-promotion-policy",
+  "created_at": "2026-03-12T18:40:00+08:00",
+  "summary": "Phase 31 refines challenger validation into a family-aware promotion policy by removing hardcoded conservative lookups, separating global_status from family_fit_status, and making preferred-regime summaries reflect a real best regime row instead of mixed metrics.",
+  "scope": [
+    "backend",
+    "validation_policy",
+    "model_registry"
+  ],
+  "modules_changed": [
+    "backend/execution/challenger_validation.py",
+    "backend/tests_challenger_validation.py"
+  ],
+  "contracts_changed": [],
+  "breaking_change": false,
+  "requires_restart": [],
+  "requires_migration": false,
+  "requires_replay": true,
+  "manual_actions": [
+    "Rerun challenger validation in a clean project-root shell so new rows include global_status and family_fit_status.",
+    "Compare vwap_reversion family_fit_status against global_status before changing promotion gates."
+  ],
+  "agent_read_hint": [
+    "Read backend/execution/challenger_validation.py for the new family-aware status split and profile-sensitive breakdown lookup.",
+    "Check backend/model_registry/challenger_validations.jsonl after the next rerun to see both global_status and family_fit_status."
+  ]
+}

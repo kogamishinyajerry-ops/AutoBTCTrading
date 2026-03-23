@@ -1,0 +1,32 @@
+{
+  "change_id": "2026-03-11-phase15-baseline-status-reporting",
+  "created_at": "2026-03-11T15:58:00+08:00",
+  "summary": "Phase 15 reporting and rollout: restart service_executor on the updated conservative baseline recommendation and surface an explicit zero-reprice baseline status block in the daily report and notification text.",
+  "scope": [
+    "backend",
+    "reports",
+    "sync-state"
+  ],
+  "modules_changed": [
+    "backend/execution/daily_report_job.py",
+    "backend/tests_daily_report_job.py"
+  ],
+  "contracts_changed": [],
+  "breaking_change": false,
+  "requires_restart": [],
+  "requires_migration": false,
+  "requires_replay": false,
+  "manual_actions": [
+    "Review the latest daily report and confirm the conservative baseline status block remains on zero-reprice path after the next live paper cycle."
+  ],
+  "agent_read_hint": [
+    "Read backend/execution/daily_report_job.py for the new baseline policy summary block.",
+    "Inspect backend/reports/daily/latest_execution_report.md to confirm the rollout artifact."
+  ],
+  "artifacts": [
+    "backend/reports/daily/latest_execution_report.json",
+    "backend/reports/daily/latest_execution_report.md",
+    "backend/logs/service_executor.stdout.log",
+    "backend/logs/service_executor.stderr.log"
+  ]
+}

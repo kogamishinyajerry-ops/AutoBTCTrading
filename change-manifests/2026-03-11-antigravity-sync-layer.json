@@ -1,0 +1,43 @@
+{
+  "change_id": "2026-03-11-antigravity-sync-layer",
+  "created_at": "2026-03-11T12:00:00+08:00",
+  "summary": "Introduce a minimal machine-readable sync layer so Antigravity can track project changes without inferring from raw git diffs alone.",
+  "scope": [
+    "contracts",
+    "sync_state",
+    "documentation"
+  ],
+  "modules_changed": [
+    "contracts/brain_signal.schema.json",
+    "contracts/execution_report.schema.json",
+    "contracts/redis_channels.json",
+    "sync-state/version_manifest.json",
+    "sync-state/latest_change.json",
+    "sync-state/pending_actions.json",
+    "sync-state/consumer_state.example.json",
+    "change-manifests/2026-03-11-antigravity-sync-layer.json",
+    "docs/antigravity-sync-protocol.md"
+  ],
+  "contracts_changed": [
+    "contracts/brain_signal.schema.json",
+    "contracts/execution_report.schema.json",
+    "contracts/redis_channels.json"
+  ],
+  "breaking_change": false,
+  "requires_restart": [],
+  "requires_migration": false,
+  "requires_replay": false,
+  "manual_actions": [
+    "Teach Antigravity to read sync-state/latest_change.json before scanning the repo.",
+    "Attach a new change manifest to every future backend or contract modification."
+  ],
+  "agent_read_hint": [
+    "Read sync-state/latest_change.json first.",
+    "If contracts_changed is not empty, inspect the listed contract files before reading implementation code.",
+    "Use pending_actions.json as an operational checklist."
+  ],
+  "known_follow_ups": [
+    "Backfill manifests for the upcoming AutoBTCTrading execution-path fixes.",
+    "Add a helper script to generate manifests from git diff plus manual metadata."
+  ]
+}

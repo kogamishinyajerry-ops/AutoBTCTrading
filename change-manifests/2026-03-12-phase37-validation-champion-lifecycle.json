@@ -1,0 +1,38 @@
+{
+  "change_id": "2026-03-12-phase37-validation-champion-lifecycle",
+  "created_at": "2026-03-12T22:40:00+08:00",
+  "summary": "Add lifecycle tooling for the validation-only champion cluster, prevent duplicate service startups, and record the clean active champion deployment as the current runtime state.",
+  "scope": [
+    "backend",
+    "ops",
+    "sync-state"
+  ],
+  "modules_changed": [
+    "start_validation_champion_cluster.py",
+    "stop_validation_champion_cluster.py",
+    "backend/execution/validation_champion_cluster_health.py",
+    "sync-state/latest_change.json",
+    "sync-state/version_manifest.json",
+    "sync-state/pending_actions.json"
+  ],
+  "contracts_changed": [],
+  "breaking_change": false,
+  "requires_restart": [],
+  "requires_migration": false,
+  "requires_replay": false,
+  "manual_actions": [],
+  "agent_read_hint": [
+    "Read sync-state/latest_change.json first.",
+    "Use stop_validation_champion_cluster.py before any manual restart of the validation-only champion cluster.",
+    "Use backend/execution/validation_champion_cluster_health.py to confirm the active champion candidate and isolated ledger path."
+  ],
+  "runtime_state": {
+    "cluster_mode": "validation_only_champion_cluster",
+    "deployment_profile": "conservative",
+    "champion_candidate_id": "challenger-20260312013110",
+    "champion_strategy_type": "vwap_reversion",
+    "champion_preferred_regime": "range_reversion",
+    "health_snapshot_path": "backend/reports/daily/latest_validation_champion_cluster_health.json",
+    "isolated_ledger_path": "backend/reports/daily/validation_only_execution_ledger.jsonl"
+  }
+}

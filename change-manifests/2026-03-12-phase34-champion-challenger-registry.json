@@ -1,0 +1,35 @@
+{
+  "change_id": "2026-03-12-phase34-champion-challenger-registry",
+  "created_at": "2026-03-12T13:42:00+08:00",
+  "summary": "Phase 34 adds a promotion registry layer and records challenger-20260312013110 as the current champion challenger after its passed family-aware validation.",
+  "scope": [
+    "backend",
+    "model_registry",
+    "promotion_policy"
+  ],
+  "modules_changed": [
+    "backend/execution/challenger_promotion.py",
+    "backend/execution/challenger_promotion_quick_check.py"
+  ],
+  "contracts_changed": [],
+  "breaking_change": false,
+  "requires_restart": [],
+  "requires_migration": false,
+  "requires_replay": false,
+  "manual_actions": [
+    "Use backend/model_registry/current_champion_candidate.json as the single source of truth for the current champion challenger.",
+    "Decide whether the champion challenger should remain validation-only or move into a controlled deployment stage."
+  ],
+  "agent_read_hint": [
+    "Read backend/model_registry/current_champion_candidate.json for the active champion challenger snapshot.",
+    "Read backend/model_registry/promotion_registry.jsonl for the promotion decision history."
+  ],
+  "validation": {
+    "quick_check": "python D:\\ydj\\AutoBTCTrading\\backend\\execution\\challenger_promotion_quick_check.py",
+    "promotion_record": {
+      "candidate_id": "challenger-20260312013110",
+      "promotion_stage": "champion_challenger",
+      "deployment_profile": "conservative"
+    }
+  }
+}

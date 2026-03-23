@@ -1,0 +1,30 @@
+{
+  "change_id": "2026-03-12-phase21-ops-dashboard",
+  "created_at": "2026-03-12T10:20:00+08:00",
+  "summary": "Phase 21 ops cockpit: aggregate runtime_alerts.jsonl, latest_execution_report.json, and latest_replay_grid_report.json into a local operations dashboard so today's degradation state is visible at a glance.",
+  "scope": [
+    "backend",
+    "reports",
+    "sync-state"
+  ],
+  "modules_changed": [
+    "backend/execution/ops_dashboard.py",
+    "backend/tests_ops_dashboard.py"
+  ],
+  "contracts_changed": [],
+  "breaking_change": false,
+  "requires_restart": [],
+  "requires_migration": false,
+  "requires_replay": false,
+  "manual_actions": [
+    "Review latest_ops_dashboard.md and decide whether latest_execution_report.json should keep pointing at the full live ledger or at the latest phase validation artifact."
+  ],
+  "agent_read_hint": [
+    "Read backend/execution/ops_dashboard.py for the health synthesis rules.",
+    "Inspect backend/reports/daily/latest_ops_dashboard.md for the rendered cockpit view."
+  ],
+  "artifacts": [
+    "backend/reports/daily/latest_ops_dashboard.json",
+    "backend/reports/daily/latest_ops_dashboard.md"
+  ]
+}

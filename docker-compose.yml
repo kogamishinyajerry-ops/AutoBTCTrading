@@ -1,0 +1,170 @@
+version: '3.8'
+
+services:
+  # ---------------------------------
+  # Message Bus (极速内存总线)
+  # ---------------------------------
+  redis-bus:
+    image: redis:7-alpine
+    container_name: nexus_redis
+    ports:
+      - "6379:6379"
+    command: redis-server --appendonly yes --save "" # HFT 模式：全内存流转，关闭快照减少磁盘 IO 延迟
+    networks:
+      - nexus_net
+
+  # ---------------------------------
+  # Time-Series DB (历史行情沉淀库)
+  # ---------------------------------
+  timescaledb:
+    image: timescale/timescaledb:latest-pg14
+    container_name: nexus_timescale
+    environment:
+      POSTGRES_USER: nexus_quant
+      POSTGRES_PASSWORD: ${DB_PASS:-secure_password}
+      POSTGRES_DB: nexus_history
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./data/postgres:/var/lib/postgresql/data
+    networks:
+      - nexus_net
+
+  # ---------------------------------
+  # Microservice 1: Ingestion Node (数据泵)
+  # ---------------------------------
+  nexus-ingestion:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: backend
+    container_name: nexus_ingestion
+    command: python backend/service_ingestion.py
+    depends_on:
+      - redis-bus
+    environment:
+      - REDIS_URL=redis://redis-bus:6379/0
+    networks:
+      - nexus_net
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 512M
+
+  # ---------------------------------
+  # Microservice 2: AI Brain Node (计算脑)
+  # ---------------------------------
+  nexus-brain:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: backend
+    container_name: nexus_brain
+    ports:
+      - "8765:8765"
+    command: python backend/service_brain.py
+    depends_on:
+      - redis-bus
+    environment:
+      - REDIS_URL=redis://redis-bus:6379/0
+    networks:
+      - nexus_net
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 1G
+
+  # ---------------------------------
+  # Microservice 3: Execution Node (扳机)
+  # ---------------------------------
+  nexus-executor:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: backend
+    container_name: nexus_executor
+    command: python backend/service_executor.py
+    depends_on:
+      - redis-bus
+    environment:
+      - REDIS_URL=redis://redis-bus:6379/0
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN:-}
+      - TELEGRAM_CHAT_ID=${TELEGRAM_CHAT_ID:-}
+      - BINANCE_API_KEY=${BINANCE_API_KEY:-}
+      - BINANCE_SECRET=${BINANCE_SECRET:-}
+    networks:
+      - nexus_net
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 512M
+
+  # ---------------------------------
+  # Frontend Cockpit (可视指挥舱)
+  # ---------------------------------
+  nexus-ui:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: frontend
+    container_name: nexus_ui
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+    networks:
+      - nexus_net
+
+  # ---------------------------------
+  # Microservice 4: Storage Node (时序数据底座)
+  # ---------------------------------
+  nexus-storage:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: backend
+    container_name: nexus_storage
+    command: python backend/service_storage.py
+    depends_on:
+      - redis-bus
+      - timescaledb
+    environment:
+      - REDIS_URL=redis://redis-bus:6379/0
+      - DATABASE_URL=postgres://nexus_quant:${DB_PASS:-secure_password}@timescaledb:5432/nexus_history
+    networks:
+      - nexus_net
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 512M
+
+  # ---------------------------------
+  # Microservice 5: Evolution Node (终身学习管道)
+  # ---------------------------------
+  nexus-evolution:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: backend
+    container_name: nexus_evolution
+    command: python backend/service_evolution.py
+    depends_on:
+      - redis-bus
+      - timescaledb
+    environment:
+      - REDIS_URL=redis://redis-bus:6379/0
+    networks:
+      - nexus_net
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0' # 训练需要较高CPU算力
+          memory: 1G
+
+networks:
+  nexus_net:
+    driver: bridge

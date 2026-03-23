@@ -1,0 +1,9 @@
+{
+  "change_id": "2026-03-12-phase47-shadow-alert-bar",
+  "path": "change-manifests/2026-03-12-phase47-shadow-alert-bar.json",
+  "breaking_change": false,
+  "requires_restart": [],
+  "requires_migration": false,
+  "requires_replay": false,
+  "summary": "Phase 47 adds a top risk alert bar and a live latest-price tracker line to the shadow deck, making current stress and price location visible immediately."
+}

@@ -1,0 +1,39 @@
+{
+  "env_summary": {
+    "CHAMPION_CANDIDATE_PATH": "D:\\ydj\\AutoBTCTrading\\backend\\model_registry\\current_champion_candidate.json",
+    "CHAMPION_DEPLOYMENT_MODE": "shadow",
+    "CHAMPION_USE_PREFERRED_REGIME": "true",
+    "EXECUTION_LEDGER_PATH": "D:\\ydj\\AutoBTCTrading\\backend\\reports\\daily\\shadow_execution_ledger.jsonl",
+    "EXECUTION_MODE": "shadow",
+    "LIVE_TRADING_ENABLED": "false",
+    "REDIS_URL": "redis://localhost:6379/0"
+  },
+  "mode": "shadow_champion_cluster",
+  "services": [
+    {
+      "pid": 366844,
+      "script": "service_ingestion.py",
+      "stderr": "D:\\ydj\\AutoBTCTrading\\backend\\logs\\shadow_service_ingestion.stderr.log",
+      "stdout": "D:\\ydj\\AutoBTCTrading\\backend\\logs\\shadow_service_ingestion.stdout.log"
+    },
+    {
+      "pid": 366672,
+      "script": "service_storage.py",
+      "stderr": "D:\\ydj\\AutoBTCTrading\\backend\\logs\\shadow_service_storage.stderr.log",
+      "stdout": "D:\\ydj\\AutoBTCTrading\\backend\\logs\\shadow_service_storage.stdout.log"
+    },
+    {
+      "pid": 370224,
+      "script": "service_executor.py",
+      "stderr": "D:\\ydj\\AutoBTCTrading\\backend\\logs\\shadow_service_executor.stderr.log",
+      "stdout": "D:\\ydj\\AutoBTCTrading\\backend\\logs\\shadow_service_executor.stdout.log"
+    },
+    {
+      "pid": 343996,
+      "script": "service_brain.py",
+      "stderr": "D:\\ydj\\AutoBTCTrading\\backend\\logs\\shadow_service_brain.stderr.log",
+      "stdout": "D:\\ydj\\AutoBTCTrading\\backend\\logs\\shadow_service_brain.stdout.log"
+    }
+  ],
+  "started_at": 1773299952.4646018
+}

@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0.0",
+  "channels": [
+    {
+      "name": "nexus:ingestion:market_data",
+      "producer": "service_ingestion",
+      "consumers": ["service_brain", "service_storage"],
+      "payload_contract": "contracts/brain_signal.schema.json",
+      "notes": "Market data packets include ohlcv plus the minimum orderbook snapshot required for inference and first-order pricing."
+    },
+    {
+      "name": "nexus:ingestion:orderbook",
+      "producer": "service_ingestion",
+      "consumers": ["service_executor"],
+      "payload_contract": "inline-orderbook",
+      "notes": "Live orderbook channel for continuous open-order reconciliation."
+    },
+    {
+      "name": "nexus:brain:signals",
+      "producer": "service_brain",
+      "consumers": ["service_executor"],
+      "payload_contract": "contracts/brain_signal.schema.json",
+      "notes": "Execution decisions emitted by the inference layer, with rationale normalized onto the rationale field."
+    },
+    {
+      "name": "nexus:execution:reports",
+      "producer": "service_executor",
+      "consumers": ["service_storage"],
+      "payload_contract": "contracts/execution_report.schema.json",
+      "notes": "Execution lifecycle events persisted into ledger or database."
+    }
+  ]
+}

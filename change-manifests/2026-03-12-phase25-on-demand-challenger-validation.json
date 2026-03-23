@@ -1,0 +1,48 @@
+{
+  "change_id": "2026-03-12-phase25-on-demand-challenger-validation",
+  "created_at": "2026-03-12T14:25:00+08:00",
+  "summary": "Phase 25 adds an on-demand evolution entrypoint and exercises the first real challenger through the validation pipeline, producing both a challenger candidate registry entry and a scored validation result.",
+  "scope": [
+    "backend",
+    "ml",
+    "validation",
+    "reports",
+    "sync-state"
+  ],
+  "modules_changed": [
+    "backend/service_evolution.py",
+    "backend/tests_service_evolution.py"
+  ],
+  "contracts_changed": [],
+  "breaking_change": false,
+  "requires_restart": [],
+  "requires_migration": false,
+  "requires_replay": false,
+  "manual_actions": [
+    "Use python backend/service_evolution.py --once when you want to generate a challenger immediately instead of waiting for the periodic loop.",
+    "Review backend/model_registry/challenger_validations.jsonl before promoting any challenger; the first real challenger failed validation on the total equity floor even though conservative baseline stayed zero-reprice.",
+    "Do not promote challenger-20260311181548 to live because its validation status is failed."
+  ],
+  "agent_read_hint": [
+    "Read backend/service_evolution.py for the --once entrypoint and single-cycle challenger generation path.",
+    "Inspect backend/model_registry/challenger_candidates.jsonl and backend/model_registry/challenger_validations.jsonl together to see the first real candidate and its failed validation."
+  ],
+  "artifacts": [
+    "backend/model_registry/challenger_candidates.jsonl",
+    "backend/model_registry/challenger_validations.jsonl",
+    "backend/reports/daily/challenger_validation_challenger-20260311181548.jsonl",
+    "backend/reports/daily/latest_execution_report.json"
+  ],
+  "verification": {
+    "tests": [
+      "pytest -q D:\\ydj\\AutoBTCTrading\\backend\\tests_service_evolution.py D:\\ydj\\AutoBTCTrading\\backend\\tests_challenger_validation.py D:\\ydj\\AutoBTCTrading\\backend\\tests_long_paper_validation.py",
+      "python D:\\ydj\\AutoBTCTrading\\backend\\service_evolution.py --once",
+      "python D:\\ydj\\AutoBTCTrading\\backend\\execution\\challenger_validation.py --candidate-registry-path D:\\ydj\\AutoBTCTrading\\backend\\model_registry\\challenger_candidates.jsonl --validation-registry-path D:\\ydj\\AutoBTCTrading\\backend\\model_registry\\challenger_validations.jsonl --output-dir D:\\ydj\\AutoBTCTrading\\backend\\reports\\daily --deployment-profile conservative --cycles 8 --replay-grid-report-path D:\\ydj\\AutoBTCTrading\\backend\\reports\\daily\\latest_replay_grid_report.json"
+    ],
+    "status": "passed_with_failed_candidate",
+    "notes": [
+      "One real challenger candidate was generated successfully.",
+      "Validation executed successfully but candidate status was failed because final_equity dropped below the initial balance threshold."
+    ]
+  }
+}

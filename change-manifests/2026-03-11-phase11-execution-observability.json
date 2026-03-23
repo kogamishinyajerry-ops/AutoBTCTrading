@@ -1,0 +1,38 @@
+{
+  "change_id": "2026-03-11-phase11-execution-observability",
+  "created_at": "2026-03-11T17:25:00+08:00",
+  "summary": "Attach the active execution configuration snapshot to every execution report and lift those fields into ledger entries for downstream analytics.",
+  "scope": ["backend", "contracts", "tests"],
+  "modules_changed": [
+    "backend/core/executor.py",
+    "backend/service_executor.py",
+    "backend/service_storage.py",
+    "backend/tests_execution_report_context.py",
+    "backend/tests_storage_ledger.py",
+    "contracts/execution_report.schema.json"
+  ],
+  "contracts_changed": [
+    "contracts/execution_report.schema.json"
+  ],
+  "breaking_change": false,
+  "requires_restart": [
+    "service_executor",
+    "service_storage"
+  ],
+  "requires_migration": false,
+  "requires_replay": true,
+  "manual_actions": [
+    "Restart service_executor and service_storage.",
+    "Run a fresh paper session so new reports and ledger entries contain the execution configuration snapshot.",
+    "Update any downstream analytics that want to group by deployment_profile or execution_regime."
+  ],
+  "observations": [
+    "Execution reports now carry deployment_profile, execution_regime, and execution_context.",
+    "Ledger entries now expose deployment_profile, execution_regime, fill_ratio_per_tick, order_timeout_sec, and max_reprice_attempts at the top level.",
+    "This makes it possible to slice fills, cancels, and PnL by the exact execution policy active at event time."
+  ],
+  "agent_read_hint": [
+    "Read backend/core/executor.py for the report-level context injection.",
+    "Then inspect backend/service_storage.py and backend/tests_storage_ledger.py for the ledger projection."
+  ]
+}

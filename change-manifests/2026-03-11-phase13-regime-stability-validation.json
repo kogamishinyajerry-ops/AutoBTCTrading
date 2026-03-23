@@ -1,0 +1,33 @@
+{
+  "change_id": "2026-03-11-phase13-regime-stability-validation",
+  "created_at": "2026-03-11T15:30:00+08:00",
+  "summary": "Phase 13 validation: restart service_brain with the new guardrails, extend long paper validation with guarded regime scheduling, and generate before/after artifacts for noisy baseline-choppy transitions.",
+  "scope": [
+    "backend",
+    "reports",
+    "sync-state"
+  ],
+  "modules_changed": [
+    "backend/execution/long_paper_validation.py",
+    "backend/tests_long_paper_validation.py"
+  ],
+  "contracts_changed": [],
+  "breaking_change": false,
+  "requires_restart": [],
+  "requires_migration": false,
+  "requires_replay": false,
+  "manual_actions": [
+    "Review the before and after long validation artifacts and decide whether baseline should keep the same timeout and reprice rules after choppy suppression.",
+    "If needed, tune EXECUTION_REGIME_COOLDOWN_SEC and EXECUTION_REGIME_CONFIRM_TICKS against the new validation schedule."
+  ],
+  "agent_read_hint": [
+    "Read backend/execution/long_paper_validation.py for the guarded regime schedule support.",
+    "Read the before and after validation artifacts before changing execution parameters again."
+  ],
+  "artifacts": [
+    "backend/reports/daily/phase13_long_validation_before_20260311.jsonl",
+    "backend/reports/daily/phase13_long_validation_after_20260311.jsonl",
+    "backend/reports/daily/latest_execution_report.json",
+    "backend/reports/daily/latest_execution_report.md"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "change_id": "2026-03-11-phase4-position-aware-close",
+  "created_at": "2026-03-11T14:25:00+08:00",
+  "summary": "Make opposite-side execution signals flatten existing paper exposure before applying fresh Kelly sizing, preventing residual dust positions after exits.",
+  "scope": ["backend", "tests"],
+  "modules_changed": [
+    "backend/core/executor.py",
+    "backend/tests_paper_execution.py"
+  ],
+  "contracts_changed": [],
+  "breaking_change": false,
+  "requires_restart": [
+    "service_executor"
+  ],
+  "requires_migration": false,
+  "requires_replay": true,
+  "manual_actions": [
+    "Restart the executor service.",
+    "Re-run the paper session used in phase 3.",
+    "Confirm final net exposure returns to flat after the exit signal and no dust position remains in the new ledger."
+  ],
+  "agent_read_hint": [
+    "Read backend/core/executor.py first for the new target sizing rule.",
+    "Then inspect backend/tests_paper_execution.py for the flat-close regression coverage."
+  ]
+}

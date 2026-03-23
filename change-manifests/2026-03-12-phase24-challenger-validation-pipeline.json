@@ -1,0 +1,39 @@
+{
+  "change_id": "2026-03-12-phase24-challenger-validation-pipeline",
+  "created_at": "2026-03-12T12:40:00+08:00",
+  "summary": "Phase 24 adds a challenger validation pipeline: challenger candidates can now be selected from registry, validated through long paper validation, scored against guardrails, and written to a local validation registry before any promotion decision.",
+  "scope": [
+    "backend",
+    "ml",
+    "validation",
+    "sync-state"
+  ],
+  "modules_changed": [
+    "backend/execution/challenger_validation.py",
+    "backend/tests_challenger_validation.py"
+  ],
+  "contracts_changed": [],
+  "breaking_change": false,
+  "requires_restart": [],
+  "requires_migration": false,
+  "requires_replay": false,
+  "manual_actions": [
+    "Start service_evolution to generate real challenger candidates before running challenger validation.",
+    "Run backend/execution/challenger_validation.py against backend/model_registry/challenger_candidates.jsonl to produce backend/model_registry/challenger_validations.jsonl.",
+    "Promote only candidates whose validation status is passed and whose conservative baseline remains on a zero-reprice path."
+  ],
+  "agent_read_hint": [
+    "Read backend/execution/challenger_validation.py for the challenger selection, validation, and scoring flow.",
+    "Inspect backend/tests_challenger_validation.py for the validation pass/fail criteria and registry expectations."
+  ],
+  "artifacts": [
+    "backend/model_registry/challenger_candidates.jsonl",
+    "backend/model_registry/challenger_validations.jsonl"
+  ],
+  "verification": {
+    "tests": [
+      "pytest -q D:\\ydj\\AutoBTCTrading\\backend\\tests_challenger_validation.py D:\\ydj\\AutoBTCTrading\\backend\\tests_service_evolution.py D:\\ydj\\AutoBTCTrading\\backend\\tests_long_paper_validation.py"
+    ],
+    "status": "passed"
+  }
+}

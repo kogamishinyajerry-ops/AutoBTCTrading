@@ -1,0 +1,31 @@
+{
+  "change_id": "2026-03-11-phase9-executor-profile-consumer",
+  "created_at": "2026-03-11T16:55:00+08:00",
+  "summary": "Connect service_executor to the replay recommendation reports so deployment_profile and execution_regime can automatically configure fill ratio, timeout, and reprice behavior.",
+  "scope": ["backend", "tests"],
+  "modules_changed": [
+    "backend/service_executor.py",
+    "backend/tests_service_executor_profile.py"
+  ],
+  "contracts_changed": [],
+  "breaking_change": false,
+  "requires_restart": [
+    "service_executor"
+  ],
+  "requires_migration": false,
+  "requires_replay": true,
+  "manual_actions": [
+    "Set DEPLOYMENT_PROFILE to aggressive or conservative.",
+    "Set EXECUTION_REGIME to the intended replay regime, such as baseline or trending_breakout.",
+    "Restart service_executor so it loads the corresponding recommendation from latest_replay_grid_report.json."
+  ],
+  "observations": [
+    "service_executor now reads REPLAY_GRID_REPORT_PATH, DEPLOYMENT_PROFILE, and EXECUTION_REGIME at startup.",
+    "Runtime config messages can now switch deployment_profile and execution_regime without changing code.",
+    "Explicit config overrides for fillRatioPerTick, orderTimeoutSec, and maxRepriceAttempts still work and now override any loaded recommendation."
+  ],
+  "agent_read_hint": [
+    "Read backend/service_executor.py for the profile-loading and config-override order.",
+    "Then inspect backend/tests_service_executor_profile.py for startup and runtime switching coverage."
+  ]
+}

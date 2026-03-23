@@ -1,0 +1,48 @@
+{
+  "change_id": "2026-03-12-phase28-candidate-specific-validation",
+  "created_at": "2026-03-12T17:10:00+08:00",
+  "summary": "Phase 28 fixes a correctness gap in challenger validation by adding candidate-specific strategy backtests and CSV sanitization, then reruns the diversified challenger batch to show that ema_cross, macd, and bollinger_reversion are all execution-clean but strategy-negative under real backtests.",
+  "scope": [
+    "backend",
+    "ml",
+    "validation",
+    "sync-state"
+  ],
+  "modules_changed": [
+    "backend/execution/challenger_validation.py",
+    "backend/service_evolution.py",
+    "backend/tests_challenger_validation.py",
+    "backend/tests_service_evolution.py"
+  ],
+  "contracts_changed": [],
+  "breaking_change": false,
+  "requires_restart": [],
+  "requires_migration": false,
+  "requires_replay": false,
+  "manual_actions": [
+    "Treat old challenger validation rows created before candidate-specific backtests as execution-only evidence, not full promotion evidence.",
+    "Do not promote challenger-20260312004955, challenger-20260312005009, or challenger-20260312005022; all three failed both strategy_return_pass and strategy_sharpe_pass.",
+    "Move the next search beyond the current strategy families or change label/feature design, because the diversified batch proved the failure is alpha-related rather than execution-related."
+  ],
+  "agent_read_hint": [
+    "Read backend/execution/challenger_validation.py for the candidate-specific backtest and CSV sanitization path.",
+    "Inspect the newest rows in backend/model_registry/challenger_validations.jsonl to compare strategy_backtest metrics across ema_cross, macd, and bollinger_reversion."
+  ],
+  "artifacts": [
+    "backend/model_registry/challenger_validations.jsonl",
+    "backend/reports/daily/challenger_validation_challenger-20260312004955.jsonl",
+    "backend/reports/daily/challenger_validation_challenger-20260312005009.jsonl",
+    "backend/reports/daily/challenger_validation_challenger-20260312005022.jsonl"
+  ],
+  "verification": {
+    "tests": [
+      "pytest -q D:\\ydj\\AutoBTCTrading\\backend\\tests_service_evolution.py D:\\ydj\\AutoBTCTrading\\backend\\tests_challenger_validation.py D:\\ydj\\AutoBTCTrading\\backend\\tests_long_paper_validation.py",
+      "python D:\\ydj\\AutoBTCTrading\\backend\\execution\\challenger_validation.py --latest-n 3 --candidate-registry-path D:\\ydj\\AutoBTCTrading\\backend\\model_registry\\challenger_candidates.jsonl --validation-registry-path D:\\ydj\\AutoBTCTrading\\backend\\model_registry\\challenger_validations.jsonl --output-dir D:\\ydj\\AutoBTCTrading\\backend\\reports\\daily --deployment-profile conservative --cycles 8 --replay-grid-report-path D:\\ydj\\AutoBTCTrading\\backend\\reports\\daily\\latest_replay_grid_report.json"
+    ],
+    "status": "completed_with_all_diversified_candidates_failed",
+    "notes": [
+      "Diversified batch remained execution-clean on the conservative baseline.",
+      "Candidate-specific backtests showed negative return and negative Sharpe for ema_cross, macd, and bollinger_reversion, so none are promotable."
+    ]
+  }
+}

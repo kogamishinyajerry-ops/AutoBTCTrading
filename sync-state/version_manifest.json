@@ -1,0 +1,13 @@
+{
+  "project": "AutoBTCTrading",
+  "updated_at": "2026-03-13T00:00:10+08:00",
+  "versions": {
+    "contracts": "1.1.0",
+    "change_manifests": "1.47.0",
+    "sync_protocol": "1.0.0",
+    "backend_api": "0.1.0",
+    "execution_pipeline": "1.27.0",
+    "ml_pipeline": "0.10.2"
+  },
+  "latest_change_id": "2026-03-12-phase47-shadow-alert-bar"
+}

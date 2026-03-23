@@ -1,0 +1,396 @@
+{
+  "items": [
+    {
+      "id": "review-current-contract-gaps",
+      "source_change_id": "2026-03-11-antigravity-sync-layer",
+      "type": "human_review",
+      "target": ["contracts", "backend"],
+      "status": "pending",
+      "description": "Validate the drafted contracts against the current runtime payloads before enforcing them in code."
+    },
+    {
+      "id": "attach-manifests-to-future-backend-fixes",
+      "source_change_id": "2026-03-11-antigravity-sync-layer",
+      "type": "process",
+      "target": ["future_changes"],
+      "status": "pending",
+      "description": "Every backend or contract change should update latest_change.json and add a new manifest."
+    },
+    {
+      "id": "restart-phase1-services",
+      "source_change_id": "2026-03-11-phase1-execution-closure",
+      "type": "restart",
+      "target": ["service_ingestion", "service_brain", "service_executor", "service_storage"],
+      "status": "pending",
+      "description": "Restart the execution-path services so they pick up the new payload shape and pricing behavior."
+    },
+    {
+      "id": "replay-phase1-ledger-validation",
+      "source_change_id": "2026-03-11-phase1-execution-closure",
+      "type": "replay",
+      "target": ["execution_ledger", "paper_session"],
+      "status": "pending",
+      "description": "Re-run paper execution and ledger reporting to confirm fills can occur and rationale/orderbook fields are preserved."
+    },
+    {
+      "id": "restart-phase2-executor-storage",
+      "source_change_id": "2026-03-11-phase2-execution-semantic-guardrails",
+      "type": "restart",
+      "target": ["service_executor"],
+      "status": "pending",
+      "description": "Restart executor so midpoint-based fat-finger enforcement, rationale persistence, and project-local trade logging take effect."
+    },
+    {
+      "id": "replay-phase2-ledger-sanity",
+      "source_change_id": "2026-03-11-phase2-execution-semantic-guardrails",
+      "type": "replay",
+      "target": ["execution_ledger", "paper_session"],
+      "status": "pending",
+      "description": "Run a fresh paper session and inspect ledger entries to verify rationale fields and reject semantics are consistent."
+    },
+    {
+      "id": "restart-phase4-executor",
+      "source_change_id": "2026-03-11-phase4-position-aware-close",
+      "type": "restart",
+      "target": ["service_executor"],
+      "status": "pending",
+      "description": "Restart executor so opposite-side signals fully flatten existing exposure before any reversal sizing."
+    },
+    {
+      "id": "replay-phase4-position-close",
+      "source_change_id": "2026-03-11-phase4-position-aware-close",
+      "type": "replay",
+      "target": ["paper_session", "execution_ledger"],
+      "status": "pending",
+      "description": "Re-run the phase 3 paper session and confirm final net exposure returns to flat when the exit signal arrives."
+    },
+    {
+      "id": "restart-phase5-executor",
+      "source_change_id": "2026-03-11-phase5-replay-session",
+      "type": "restart",
+      "target": ["service_executor"],
+      "status": "pending",
+      "description": "Restart executor before comparing live behavior against the new replay baseline and parameter recommendations."
+    },
+    {
+      "id": "review-phase5-replay-metrics",
+      "source_change_id": "2026-03-11-phase5-replay-session",
+      "type": "analysis",
+      "target": ["replay_session", "execution_parameters"],
+      "status": "pending",
+      "description": "Compare live or paper runs against the new replay baseline before changing timeout, reprice, or fill parameters in production-like flows."
+    },
+    {
+      "id": "review-phase6-regime-grid",
+      "source_change_id": "2026-03-11-phase6-replay-regime-grid",
+      "type": "analysis",
+      "target": ["replay_grid", "execution_parameters"],
+      "status": "pending",
+      "description": "Use the new regime grid report to choose a default execution profile and to identify which regimes should block more aggressive fill settings."
+    },
+    {
+      "id": "review-phase7-regime-recommendations",
+      "source_change_id": "2026-03-11-phase7-regime-recommendations",
+      "type": "analysis",
+      "target": ["replay_grid", "recommendation_policy"],
+      "status": "pending",
+      "description": "Review whether the current recommendation scoring should stay return-first or become more conservative by penalizing cancel_rate and reprice_events harder."
+    },
+    {
+      "id": "review-phase8-dual-recommenders",
+      "source_change_id": "2026-03-11-phase8-dual-recommenders",
+      "type": "analysis",
+      "target": ["replay_grid", "recommendation_policy"],
+      "status": "pending",
+      "description": "Choose which recommendation policy should feed default executor settings, or keep both and make the consumer decide by deployment profile."
+    },
+    {
+      "id": "restart-phase9-executor",
+      "source_change_id": "2026-03-11-phase9-executor-profile-consumer",
+      "type": "restart",
+      "target": ["service_executor"],
+      "status": "pending",
+      "description": "Restart service_executor after setting DEPLOYMENT_PROFILE and EXECUTION_REGIME so it loads the matching replay recommendation at boot."
+    },
+    {
+      "id": "restart-phase10-brain-executor",
+      "source_change_id": "2026-03-11-phase10-brain-regime-publisher",
+      "type": "restart",
+      "target": ["service_brain", "service_executor"],
+      "status": "pending",
+      "description": "Restart service_brain and service_executor so brain can publish execution_regime updates and executor can consume them."
+    },
+    {
+      "id": "restart-phase11-executor-storage",
+      "source_change_id": "2026-03-11-phase11-execution-observability",
+      "type": "restart",
+      "target": ["service_executor", "service_storage"],
+      "status": "pending",
+      "description": "Restart executor and storage so execution reports and ledger entries start carrying the active execution configuration snapshot."
+    },
+    {
+      "id": "review-phase12-grouped-validation",
+      "source_change_id": "2026-03-11-phase12-long-validation-reporting",
+      "type": "analysis",
+      "target": ["daily_report", "execution_ledger", "paper_validation"],
+      "status": "pending",
+      "description": "Review the new grouped execution report and long paper validation output to decide whether choppy_reversal should stay enabled under the conservative deployment profile."
+    },
+    {
+      "id": "restart-phase13-brain",
+      "source_change_id": "2026-03-11-phase13-regime-switch-guardrails",
+      "type": "restart",
+      "target": ["service_brain"],
+      "status": "pending",
+      "description": "Restart service_brain so the new regime cooldown and confirmation gates are active before the next paper validation."
+    },
+    {
+      "id": "replay-phase13-regime-stability",
+      "source_change_id": "2026-03-11-phase13-regime-switch-guardrails",
+      "type": "replay",
+      "target": ["paper_validation", "brain_regime_policy"],
+      "status": "pending",
+      "description": "Run a fresh paper validation and compare regime switch frequency before and after the guardrails, especially around baseline and choppy_reversal boundaries."
+    },
+    {
+      "id": "review-phase13-before-after-validation",
+      "source_change_id": "2026-03-11-phase13-regime-stability-validation",
+      "type": "analysis",
+      "target": ["phase13_validation_artifacts", "execution_parameters"],
+      "status": "pending",
+      "description": "Compare the before and after long validation artifacts and decide whether baseline should inherit tighter timeout or lower reprice settings now that choppy transitions are suppressed."
+    },
+    {
+      "id": "restart-phase14-executor",
+      "source_change_id": "2026-03-11-phase14-baseline-tightening",
+      "type": "restart",
+      "target": ["service_executor"],
+      "status": "pending",
+      "description": "Restart service_executor so it reloads the updated replay recommendations and applies the tighter baseline execution settings."
+    },
+    {
+      "id": "review-phase14-baseline-validation",
+      "source_change_id": "2026-03-11-phase14-baseline-tightening",
+      "type": "analysis",
+      "target": ["phase14_validation_artifacts", "baseline_execution_policy"],
+      "status": "pending",
+      "description": "Review the new long validation artifact and decide whether the tighter baseline should become the permanent conservative default."
+    },
+    {
+      "id": "review-phase15-baseline-status-rollout",
+      "source_change_id": "2026-03-11-phase15-baseline-status-reporting",
+      "type": "analysis",
+      "target": ["daily_report", "executor_rollout"],
+      "status": "pending",
+      "description": "Confirm the latest daily report continues to show conservative baseline on a zero-reprice path after the next live paper cycle."
+    },
+    {
+      "id": "review-phase16-baseline-alerting",
+      "source_change_id": "2026-03-12-phase16-baseline-alerting",
+      "type": "analysis",
+      "target": ["daily_notification", "baseline_policy"],
+      "status": "pending",
+      "description": "Verify the next degraded baseline run escalates the daily notification title to ALERT and includes the action-required line."
+    },
+    {
+      "id": "review-phase17-baseline-alert-diff",
+      "source_change_id": "2026-03-12-phase17-baseline-alert-diff",
+      "type": "analysis",
+      "target": ["daily_notification", "baseline_regression_diff"],
+      "status": "pending",
+      "description": "Verify the next degraded baseline notification includes the previous-report delta block for status, reprice events, cancel rate, and final equity."
+    },
+    {
+      "id": "restart-phase18-executor",
+      "source_change_id": "2026-03-12-phase18-runtime-baseline-alerts",
+      "type": "restart",
+      "target": ["service_executor"],
+      "status": "pending",
+      "description": "Restart service_executor so immediate conservative baseline repricing alerts become active during runtime."
+    },
+    {
+      "id": "restart-phase19-executor",
+      "source_change_id": "2026-03-12-phase19-runtime-alert-cooldown",
+      "type": "restart",
+      "target": ["service_executor"],
+      "status": "pending",
+      "description": "Restart service_executor so the baseline runtime alert cooldown window becomes active."
+    },
+    {
+      "id": "restart-phase20-executor",
+      "source_change_id": "2026-03-12-phase20-runtime-alert-log",
+      "type": "restart",
+      "target": ["service_executor"],
+      "status": "pending",
+      "description": "Restart service_executor so sent runtime baseline alerts start being written to the local JSONL alert log."
+    },
+    {
+      "id": "review-phase21-ops-dashboard",
+      "source_change_id": "2026-03-12-phase21-ops-dashboard",
+      "type": "analysis",
+      "target": ["ops_dashboard", "report_sources"],
+      "status": "pending",
+      "description": "Review the ops dashboard health classification and decide whether latest_execution_report.json should continue reflecting the live ledger or a validation ledger."
+    },
+    {
+      "id": "review-phase23-challenger-candidates",
+      "source_change_id": "2026-03-12-phase23-evolution-challenger-registry",
+      "type": "analysis",
+      "target": ["service_evolution", "challenger_registry", "validation_pipeline"],
+      "status": "pending",
+      "description": "Decide how challenger candidates should be consumed next: validation-only replay, paper-session gating, or explicit human promotion after reviewing backend/model_registry/challenger_candidates.jsonl."
+    },
+    {
+      "id": "run-phase24-challenger-validation",
+      "source_change_id": "2026-03-12-phase24-challenger-validation-pipeline",
+      "type": "validation",
+      "target": ["challenger_registry", "paper_validation", "validation_registry"],
+      "status": "pending",
+      "description": "Once service_evolution produces a challenger candidate, run backend/execution/challenger_validation.py to create a validation ledger and append a scored result to backend/model_registry/challenger_validations.jsonl."
+    },
+    {
+      "id": "review-phase25-first-challenger-failure",
+      "source_change_id": "2026-03-12-phase25-on-demand-challenger-validation",
+      "type": "analysis",
+      "target": ["challenger_registry", "validation_registry", "evolution_policy"],
+      "status": "pending",
+      "description": "Review challenger-20260311181548 and decide whether evolution scoring, validation thresholds, or replay regimes need adjustment before generating the next challenger batch."
+    },
+    {
+      "id": "run-phase26-batch-challengers",
+      "source_change_id": "2026-03-12-phase26-validation-aligned-evolution-batch",
+      "type": "batch_validation",
+      "target": ["service_evolution", "challenger_registry", "validation_registry"],
+      "status": "pending",
+      "description": "Generate a small challenger batch with backend/service_evolution.py --batch-count N, then validate only the new candidates using backend/execution/challenger_validation.py --latest-n N --only-unvalidated before comparing which parameter family survives validation."
+    },
+    {
+      "id": "design-phase27-next-family-search",
+      "source_change_id": "2026-03-12-phase27-first-batch-elimination",
+      "type": "analysis",
+      "target": ["evolution_policy", "strategy_family_search", "validation_thresholds"],
+      "status": "pending",
+      "description": "Rework the next challenger search so it explores a different strategy family or wider parameter priors; the first ema_cross batch proved execution-clean but edge-negative under validation."
+    },
+    {
+      "id": "design-phase28-next-alpha-search",
+      "source_change_id": "2026-03-12-phase28-candidate-specific-validation",
+      "type": "analysis",
+      "target": ["feature_engineering", "label_design", "strategy_family_search"],
+      "status": "pending",
+      "description": "Change the next challenger generation beyond the current strategy families, because candidate-specific backtests now show ema_cross, macd, and bollinger_reversion are all alpha-negative even after execution hygiene is controlled."
+    },
+    {
+      "id": "integrate-phase29-strategy-validation-with-paper-path",
+      "source_change_id": "2026-03-12-phase29-new-alpha-families",
+      "type": "integration",
+      "target": ["challenger_validation", "long_paper_validation", "execution_path"],
+      "status": "completed",
+      "description": "Challenger strategy parameters are now wired into the long paper validation path, and candidate-aware replay evidence is available in the new validation ledgers."
+    },
+    {
+      "id": "review-phase30-family-paper-separation",
+      "source_change_id": "2026-03-12-phase30-candidate-aware-paper-validation",
+      "type": "analysis",
+      "target": ["challenger_validation", "paper_equity", "promotion_policy"],
+      "status": "completed",
+      "description": "Family-specific paper validation results are now separated and fed into the next promotion-policy refinement."
+    },
+    {
+      "id": "rerun-phase31-family-status-validation",
+      "source_change_id": "2026-03-12-phase31-family-aware-promotion-policy",
+      "type": "validation",
+      "target": ["challenger_validation", "promotion_policy", "model_registry"],
+      "status": "completed",
+      "description": "The latest vwap_reversion challenger has been rerun with the family-aware policy and now records both global_status and family_fit_status in the validation registry."
+    },
+    {
+      "id": "run-phase32-quick-check",
+      "source_change_id": "2026-03-12-phase32-validation-import-fastpath",
+      "type": "verification",
+      "target": ["challenger_validation_policy"],
+      "status": "completed",
+      "description": "The quick-check script has been executed successfully and confirmed the family-aware policy can distinguish global_status from family_fit_status."
+    },
+    {
+      "id": "decide-phase33-vwap-next-stage",
+      "source_change_id": "2026-03-12-phase33-vwap-promotion-candidate",
+      "type": "promotion_review",
+      "target": ["challenger_registry", "deployment_policy", "executor_profile"],
+      "status": "completed",
+      "description": "challenger-20260312013110 has now been recorded as the current champion challenger in the promotion registry."
+    },
+    {
+      "id": "design-phase34-controlled-deployment",
+      "source_change_id": "2026-03-12-phase34-champion-challenger-registry",
+      "type": "deployment_design",
+      "target": ["current_champion_candidate", "brain_config", "executor_profile"],
+      "status": "completed",
+      "description": "A validation-only controlled deployment path has now been wired through executor and brain using the current champion challenger snapshot."
+    },
+    {
+      "id": "restart-phase36-controlled-deployment-services",
+      "source_change_id": "2026-03-12-phase36-brain-champion-config-sync",
+      "type": "restart",
+      "target": ["service_brain", "service_executor"],
+      "status": "completed",
+      "description": "service_brain and service_executor have been restarted with CHAMPION_DEPLOYMENT_MODE=validation_only and CHAMPION_USE_PREFERRED_REGIME=true, and the validation-only champion cluster is now active."
+    },
+    {
+      "id": "review-phase37-validation-champion-health",
+      "source_change_id": "2026-03-12-phase37-validation-champion-lifecycle",
+      "type": "analysis",
+      "target": ["validation_only_champion_cluster", "runtime_health", "process_hygiene"],
+      "status": "completed",
+      "description": "A clean single-instance validation-only champion cluster is running, and the health snapshot confirms the current champion candidate is active on its preferred regime with isolated ledger writes."
+    },
+    {
+      "id": "observe-phase38-baseline-runtime-coverage",
+      "source_change_id": "2026-03-12-phase38-champion-readiness-gate",
+      "type": "observation",
+      "target": ["validation_only_champion_cluster", "baseline_runtime_path", "champion_readiness"],
+      "status": "completed",
+      "description": "The validation-only champion cluster has now produced conservative|baseline runtime coverage, and the refreshed readiness report advanced the champion beyond observe mode."
+    },
+    {
+      "id": "plan-phase39-extended-validation-rollout",
+      "source_change_id": "2026-03-12-phase39-extended-validation-ready",
+      "type": "deployment_design",
+      "target": ["current_champion_candidate", "validation_only_cluster", "next_stage_rollout"],
+      "status": "completed",
+      "description": "The next controlled rollout stage is now defined as a shadow-mode deployment with separate ledgers, explicit execution_mode metadata, and live-trading disabled by default."
+    },
+    {
+      "id": "activate-phase40-shadow-cluster",
+      "source_change_id": "2026-03-12-phase40-shadow-rollout-safety-rails",
+      "type": "rollout",
+      "target": ["start_shadow_champion_cluster.py", "shadow_execution_ledger", "shadow_runtime_alerts"],
+      "status": "completed",
+      "description": "The dedicated shadow champion cluster is now running with LIVE_TRADING_ENABLED=false, and it is writing to shadow_execution_ledger.jsonl with a healthy zero-reprice baseline snapshot."
+    },
+    {
+      "id": "observe-phase41-shadow-session",
+      "source_change_id": "2026-03-12-phase41-shadow-rollout-activation",
+      "type": "observation",
+      "target": ["shadow_execution_ledger", "latest_shadow_ops_dashboard", "latest_shadow_champion_readiness_report"],
+      "status": "completed",
+      "description": "The current shadow rollout has now collected enough clean runtime evidence to pass the shadow simulation gate for simulated live operation."
+    },
+    {
+      "id": "use-phase42-shadow-monitor-launcher",
+      "source_change_id": "2026-03-12-phase42-shadow-monitor-launcher",
+      "type": "ops",
+      "target": ["open_shadow_monitor_window.py", "latest_shadow_monitor_window.html"],
+      "status": "completed",
+      "description": "A one-click launcher now refreshes the shadow monitoring artifacts and opens the local HTML monitor window."
+    },
+    {
+      "id": "hold-phase43-live-money-block",
+      "source_change_id": "2026-03-12-phase43-shadow-simulation-ready",
+      "type": "safety",
+      "target": ["live_trading_enabled", "real_exchange_adapter"],
+      "status": "pending",
+      "description": "The system is now ready for simulated live operation only. Keep LIVE_TRADING_ENABLED=false until a separate real-money deployment plan and live exchange adapter review are completed."
+    }
+  ]
+}

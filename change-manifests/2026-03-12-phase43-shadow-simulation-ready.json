@@ -1,0 +1,39 @@
+{
+  "change_id": "2026-03-12-phase43-shadow-simulation-ready",
+  "created_at": "2026-03-12T23:59:00+08:00",
+  "summary": "Add explicit cluster status and a shadow simulation gate, then confirm that the current shadow rollout is clean enough for simulated live operation while still blocking real-money execution.",
+  "scope": [
+    "backend",
+    "ops",
+    "sync-state"
+  ],
+  "modules_changed": [
+    "champion_cluster_status.py",
+    "backend/execution/shadow_simulation_gate.py",
+    "backend/reports/daily/latest_shadow_simulation_gate.json",
+    "backend/reports/daily/latest_shadow_simulation_gate.md",
+    "sync-state/latest_change.json",
+    "sync-state/version_manifest.json",
+    "sync-state/pending_actions.json"
+  ],
+  "contracts_changed": [],
+  "breaking_change": false,
+  "requires_restart": [],
+  "requires_migration": false,
+  "requires_replay": false,
+  "manual_actions": [
+    "Use the shadow monitor window and shadow simulation gate for simulated live operation.",
+    "Do not enable real-money trading; LIVE_TRADING_ENABLED must remain false."
+  ],
+  "agent_read_hint": [
+    "Read backend/reports/daily/latest_shadow_simulation_gate.json to verify simulation_ready.",
+    "Read champion_cluster_status.py output when you want a compact view of validation vs shadow runtime state.",
+    "This milestone means simulated live is ready, not that real-money live trading is approved."
+  ],
+  "runtime_state": {
+    "simulation_ready": true,
+    "shadow_health": "healthy",
+    "shadow_baseline_status": "zero-reprice path",
+    "live_trading_enabled": false
+  }
+}

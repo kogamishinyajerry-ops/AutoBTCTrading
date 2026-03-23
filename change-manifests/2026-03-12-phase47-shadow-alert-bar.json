@@ -1,0 +1,21 @@
+{
+  "change_id": "2026-03-12-phase47-shadow-alert-bar",
+  "created_at": "2026-03-12T23:59:59+08:00",
+  "summary": "Phase 47 adds a top-level risk alert bar and a live latest-price tracker line to the shadow trading deck so active stress and price location are visible at a glance.",
+  "scope": ["backend", "reports", "monitoring"],
+  "modules_changed": [
+    "backend/execution/shadow_monitor_deck.py"
+  ],
+  "contracts_changed": [],
+  "breaking_change": false,
+  "requires_restart": [],
+  "requires_migration": false,
+  "requires_replay": false,
+  "manual_actions": [
+    "Refresh the shadow monitor window to view the alert bar and the current-price tracking line."
+  ],
+  "agent_read_hint": [
+    "Use the top alert bar for immediate runtime risk state before reading any lower cards.",
+    "Use the candlestick price line to see where the current market sits versus recent fills and indicators."
+  ]
+}

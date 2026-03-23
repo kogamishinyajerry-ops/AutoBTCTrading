@@ -1,0 +1,27 @@
+{
+  "change_id": "2026-03-11-phase2-execution-semantic-guardrails",
+  "created_at": "2026-03-11T12:45:00+08:00",
+  "summary": "Tighten execution semantics by validating order prices against the live orderbook midpoint and persisting the model rationale consistently.",
+  "scope": ["backend", "tests"],
+  "modules_changed": [
+    "backend/core/executor.py",
+    "backend/core/trade_logger.py",
+    "backend/tests_paper_execution.py"
+  ],
+  "contracts_changed": [],
+  "breaking_change": false,
+  "requires_restart": [
+    "service_executor"
+  ],
+  "requires_migration": false,
+  "requires_replay": true,
+  "manual_actions": [
+    "Restart the executor service.",
+    "Run a fresh paper session before trusting any new ledger statistics.",
+    "Verify new ledger entries preserve rationale values, use the project-local trade log path, and reflect midpoint-based fat-finger rejects."
+  ],
+  "agent_read_hint": [
+    "Read backend/core/executor.py first.",
+    "Then inspect backend/tests_paper_execution.py for the new execution guardrail coverage."
+  ]
+}

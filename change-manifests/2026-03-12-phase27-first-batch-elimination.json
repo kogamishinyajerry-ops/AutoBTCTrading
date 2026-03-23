@@ -1,0 +1,44 @@
+{
+  "change_id": "2026-03-12-phase27-first-batch-elimination",
+  "created_at": "2026-03-12T16:20:00+08:00",
+  "summary": "Phase 27 runs the first real challenger batch through validation and eliminates the whole ema_cross family batch because every candidate stayed on a clean conservative baseline path but still failed the total equity floor.",
+  "scope": [
+    "ml",
+    "validation",
+    "reports",
+    "sync-state"
+  ],
+  "modules_changed": [],
+  "contracts_changed": [],
+  "breaking_change": false,
+  "requires_restart": [],
+  "requires_migration": false,
+  "requires_replay": false,
+  "manual_actions": [
+    "Do not promote challenger-20260312001817, challenger-20260312001831, or challenger-20260312001845.",
+    "Treat ema_cross candidates with negative validation-aligned scores as non-viable until evolution starts generating a different parameter family or materially better score range.",
+    "Bias the next challenger batch toward non-ema_cross strategy families or stronger return regimes because the current family repeatedly clears execution hygiene but not edge."
+  ],
+  "agent_read_hint": [
+    "Inspect backend/model_registry/challenger_validations.jsonl for the three failed challenger rows from the first batch run.",
+    "Compare the optimization.best_value fields in backend/model_registry/challenger_candidates.jsonl against the failed validation summaries to see that less-negative scores still did not survive the equity floor."
+  ],
+  "artifacts": [
+    "backend/model_registry/challenger_candidates.jsonl",
+    "backend/model_registry/challenger_validations.jsonl",
+    "backend/reports/daily/challenger_validation_challenger-20260312001817.jsonl",
+    "backend/reports/daily/challenger_validation_challenger-20260312001831.jsonl",
+    "backend/reports/daily/challenger_validation_challenger-20260312001845.jsonl"
+  ],
+  "verification": {
+    "commands": [
+      "python D:\\ydj\\AutoBTCTrading\\backend\\service_evolution.py --batch-count 3",
+      "python D:\\ydj\\AutoBTCTrading\\backend\\execution\\challenger_validation.py --latest-n 3 --only-unvalidated --candidate-registry-path D:\\ydj\\AutoBTCTrading\\backend\\model_registry\\challenger_candidates.jsonl --validation-registry-path D:\\ydj\\AutoBTCTrading\\backend\\model_registry\\challenger_validations.jsonl --output-dir D:\\ydj\\AutoBTCTrading\\backend\\reports\\daily --deployment-profile conservative --cycles 8 --replay-grid-report-path D:\\ydj\\AutoBTCTrading\\backend\\reports\\daily\\latest_replay_grid_report.json"
+    ],
+    "status": "completed_with_all_candidates_failed",
+    "notes": [
+      "All three batch challengers failed validation on equity_floor_pass.",
+      "All three still preserved baseline_zero_reprice_pass and flat_close_pass, so the failure is edge-related rather than execution-hygiene-related."
+    ]
+  }
+}

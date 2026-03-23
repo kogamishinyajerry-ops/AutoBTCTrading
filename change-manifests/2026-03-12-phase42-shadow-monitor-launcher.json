@@ -1,0 +1,32 @@
+{
+  "change_id": "2026-03-12-phase42-shadow-monitor-launcher",
+  "created_at": "2026-03-12T23:35:00+08:00",
+  "summary": "Add a one-click launcher that refreshes the shadow monitoring artifacts and opens the local shadow monitor HTML window.",
+  "scope": [
+    "backend",
+    "ops",
+    "sync-state"
+  ],
+  "modules_changed": [
+    "open_shadow_monitor_window.py",
+    "sync-state/latest_change.json",
+    "sync-state/version_manifest.json",
+    "sync-state/pending_actions.json"
+  ],
+  "contracts_changed": [],
+  "breaking_change": false,
+  "requires_restart": [],
+  "requires_migration": false,
+  "requires_replay": false,
+  "manual_actions": [
+    "Run python open_shadow_monitor_window.py whenever you want to refresh and open the shadow monitor."
+  ],
+  "agent_read_hint": [
+    "The launcher regenerates shadow health, shadow readiness, shadow ops dashboard, and the HTML monitor window before opening it.",
+    "This is an operator convenience layer only; it does not change execution behavior."
+  ],
+  "runtime_state": {
+    "launcher": "open_shadow_monitor_window.py",
+    "monitor_html": "backend/reports/daily/latest_shadow_monitor_window.html"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "change_id": "2026-03-12-phase20-runtime-alert-log",
+  "created_at": "2026-03-12T10:05:00+08:00",
+  "summary": "Phase 20 observability: append each sent conservative baseline runtime alert to a local JSONL event log so execution regressions can be reviewed alongside the daily report.",
+  "scope": [
+    "backend",
+    "sync-state"
+  ],
+  "modules_changed": [
+    "backend/service_executor.py",
+    "backend/tests_service_executor_alerts.py"
+  ],
+  "contracts_changed": [],
+  "breaking_change": false,
+  "requires_restart": [
+    "service_executor"
+  ],
+  "requires_migration": false,
+  "requires_replay": false,
+  "manual_actions": [
+    "Restart service_executor so runtime alert events start being written to the local JSONL log.",
+    "Review backend/logs/runtime_alerts.jsonl after the next runtime alert to confirm the dual-view logging is active."
+  ],
+  "agent_read_hint": [
+    "Read backend/service_executor.py for the runtime alert JSONL writer.",
+    "Read backend/tests_service_executor_alerts.py for the alert log coverage."
+  ]
+}

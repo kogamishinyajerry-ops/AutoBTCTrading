@@ -1,0 +1,44 @@
+{
+  "change_id": "2026-03-12-phase30-candidate-aware-paper-validation",
+  "created_at": "2026-03-12T17:35:00+08:00",
+  "summary": "Phase 30 wires challenger strategy context into the long paper validation path so replay scenarios and ledger evidence are candidate-aware instead of uniformly reusing the baseline execution path.",
+  "scope": [
+    "backend",
+    "validation_pipeline",
+    "model_registry"
+  ],
+  "modules_changed": [
+    "backend/execution/virtual_account.py",
+    "backend/execution/long_paper_validation.py",
+    "backend/execution/challenger_validation.py",
+    "backend/tests_long_paper_validation.py",
+    "backend/tests_challenger_validation.py"
+  ],
+  "contracts_changed": [],
+  "breaking_change": false,
+  "requires_restart": [],
+  "requires_migration": false,
+  "requires_replay": true,
+  "manual_actions": [
+    "Rerun challenger validation for the newest challenger batch so candidate-aware ledgers replace the old uniform replay evidence.",
+    "Review backend/model_registry/challenger_validations.jsonl for family-level paper-equity separation before changing promotion gates."
+  ],
+  "agent_read_hint": [
+    "Read backend/execution/virtual_account.py for get_candidate_replay_scenario and strategy-family replay shaping.",
+    "Read backend/execution/long_paper_validation.py to see candidate_context stamped into ledger and result payloads.",
+    "Review the newest challenger_validation rows to compare paper-equity deltas across ema_cross, macd, bollinger_reversion, vwap_reversion, and donchian_breakout."
+  ],
+  "validation": {
+    "tests": [
+      "pytest -q D:\\ydj\\AutoBTCTrading\\backend\\tests_service_evolution.py D:\\ydj\\AutoBTCTrading\\backend\\tests_challenger_validation.py D:\\ydj\\AutoBTCTrading\\backend\\tests_long_paper_validation.py"
+    ],
+    "artifacts": [
+      "D:\\ydj\\AutoBTCTrading\\backend\\reports\\daily\\challenger_validation_challenger-20260312013030.jsonl",
+      "D:\\ydj\\AutoBTCTrading\\backend\\reports\\daily\\challenger_validation_challenger-20260312013044.jsonl",
+      "D:\\ydj\\AutoBTCTrading\\backend\\reports\\daily\\challenger_validation_challenger-20260312013059.jsonl",
+      "D:\\ydj\\AutoBTCTrading\\backend\\reports\\daily\\challenger_validation_challenger-20260312013110.jsonl",
+      "D:\\ydj\\AutoBTCTrading\\backend\\reports\\daily\\challenger_validation_challenger-20260312013119.jsonl"
+    ],
+    "outcome": "Candidate-aware paper validation now produces family-specific paper summaries instead of a uniform final_equity across all challengers. The newest batch still fails promotion, but the blocker is now real family-specific paper edge rather than a validation integration gap."
+  }
+}

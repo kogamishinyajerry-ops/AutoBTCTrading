@@ -1,0 +1,44 @@
+{
+  "change_id": "2026-03-12-phase41-shadow-rollout-activation",
+  "created_at": "2026-03-12T23:25:00+08:00",
+  "summary": "Activate the shadow rollout stage, emit dedicated shadow health/readiness/dashboard artifacts, and confirm the champion is running in a separate shadow ledger with live trading still disabled.",
+  "scope": [
+    "backend",
+    "ops",
+    "sync-state"
+  ],
+  "modules_changed": [
+    "backend/execution/shadow_champion_cluster_health.py",
+    "backend/execution/shadow_ops_dashboard.py",
+    "backend/reports/daily/latest_shadow_champion_cluster_health.json",
+    "backend/reports/daily/latest_shadow_champion_readiness_report.json",
+    "backend/reports/daily/latest_shadow_ops_dashboard.json",
+    "backend/reports/daily/latest_shadow_ops_dashboard.md",
+    "backend/run/shadow_champion_cluster_pids.json",
+    "sync-state/latest_change.json",
+    "sync-state/version_manifest.json",
+    "sync-state/pending_actions.json"
+  ],
+  "contracts_changed": [],
+  "breaking_change": false,
+  "requires_restart": [],
+  "requires_migration": false,
+  "requires_replay": false,
+  "manual_actions": [
+    "Keep the shadow cluster running to widen the sample beyond the initial startup window.",
+    "Do not enable live trading; the current shadow rollout is still paper-backed by design."
+  ],
+  "agent_read_hint": [
+    "Read backend/reports/daily/latest_shadow_champion_cluster_health.json first for rollout liveness.",
+    "Read backend/reports/daily/latest_shadow_champion_readiness_report.json next for the current shadow gate state.",
+    "Use backend/reports/daily/latest_shadow_ops_dashboard.json to judge whether the shadow rollout remains healthy."
+  ],
+  "runtime_state": {
+    "cluster_mode": "shadow_champion_cluster",
+    "execution_mode": "shadow",
+    "live_trading_enabled": false,
+    "shadow_health": "healthy",
+    "shadow_baseline_status": "zero-reprice path",
+    "shadow_ledger_path": "backend/reports/daily/shadow_execution_ledger.jsonl"
+  }
+}

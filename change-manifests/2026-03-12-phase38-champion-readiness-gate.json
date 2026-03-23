@@ -1,0 +1,37 @@
+{
+  "change_id": "2026-03-12-phase38-champion-readiness-gate",
+  "created_at": "2026-03-12T22:50:00+08:00",
+  "summary": "Add a champion readiness gate that evaluates only the current validation-only runtime session and prevents premature deployment advancement until baseline runtime coverage is observed.",
+  "scope": [
+    "backend",
+    "ops",
+    "sync-state"
+  ],
+  "modules_changed": [
+    "backend/execution/champion_readiness_report.py",
+    "sync-state/latest_change.json",
+    "sync-state/version_manifest.json",
+    "sync-state/pending_actions.json"
+  ],
+  "contracts_changed": [],
+  "breaking_change": false,
+  "requires_restart": [],
+  "requires_migration": false,
+  "requires_replay": false,
+  "manual_actions": [
+    "Let the validation-only champion cluster continue running until conservative|baseline appears in the current runtime session.",
+    "Re-run backend/execution/champion_readiness_report.py after baseline runtime coverage exists."
+  ],
+  "agent_read_hint": [
+    "Read backend/reports/daily/latest_champion_readiness_report.json for the current readiness state.",
+    "Do not advance the champion deployment stage while readiness_status is observe.",
+    "The current observe state is caused by missing runtime baseline coverage, not by execution hygiene or PnL failure."
+  ],
+  "runtime_state": {
+    "candidate_id": "challenger-20260312013110",
+    "deployment_profile": "conservative",
+    "preferred_regime": "range_reversion",
+    "readiness_status": "observe",
+    "readiness_report_path": "backend/reports/daily/latest_champion_readiness_report.json"
+  }
+}

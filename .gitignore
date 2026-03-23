@@ -1,0 +1,58 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# OS
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Node / Frontend
+node_modules/
+.next/
+out/
+.turbo/
+
+# Data & logs
+data/
+*.log
+*.csv
+
+# Docker volumes
+postgres-data/
+
+# Misc
+*.bak
+*.tmp
+
+# Large files
+*.jsonl
+*.err
+*.zip
+redis/
+logs/
+reports/
+research/results/
+research/optimization_results/

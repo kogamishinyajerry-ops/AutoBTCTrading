@@ -1,0 +1,177 @@
+# Paper Trading Configuration
+# AutoBTCTrading - OpenClaw Paper Trading Agent
+# =================================================
+
+# Exchange Configuration
+exchange:
+  name: binance_testnet
+  # Binance Futures Testnet API endpoints
+  testnet_base_url: https://testnet.binancefuture.com
+  # Production base URL (for reference, not used in paper trading)
+  production_base_url: https://fapi.binance.com
+  # API credentials (set via environment variables or .env file)
+  # BINANCE_TESTNET_API_KEY and BINANCE_TESTNET_API_SECRET
+  rate_limit: true
+  timeout: 30000  # ms
+
+# Trading Pair Configuration
+symbol:
+  base: BTC
+  quote: USDT
+  pair: BTC/USDT
+  binance_symbol: BTCUSDT
+  timeframe: 1m
+  # Higher timeframe data for multi-timeframe analysis
+  higher_timeframes:
+    - 5m
+    - 15m
+    - 1h
+
+# Model Configuration
+model:
+  # Primary model (V12 Sniper)
+  primary:
+    name: ppo_v12_sniper_production
+    path: data/models/ppo_v12_sniper_production.zip
+    version: v12
+    type: ppo
+    observation_dim: 464  # 30 * 15 + 12 + 2
+    action_dim: 1
+
+  # Secondary model (V13 Multi-Timeframe)
+  secondary:
+    name: ppo_v13_mtf_production
+    path: data/models/ppo_v13_mtf_production.zip
+    version: v13
+    type: ppo
+    observation_dim: 944  # 30 * 31 + 12 + 2
+    action_dim: 1
+    enabled: true
+
+  # Model selection
+  active_model: primary  # primary or secondary
+
+# Account Configuration
+account:
+  initial_balance: 10000.0  # USDT
+  max_position_size: 0.1     # 10% of portfolio per trade
+  max_leverage: 3.0          # Conservative for testing
+  max_total_position: 0.3    # 30% max total exposure
+
+# Risk Management
+risk:
+  # Stop Loss Configuration
+  stop_loss_pct: 0.02        # 2% stop loss
+  take_profit_pct: 0.04      # 4% take profit
+
+  # Daily Limits
+  max_daily_loss_pct: 0.05   # 5% max daily loss
+  max_daily_trades: 50       # Max trades per day
+  max_drawdown_pct: 0.10     # 10% max drawdown (triggers halt)
+
+  # Position Cooldown
+  cooldown_after_loss_sec: 60    # Cooldown period after losing trade
+  cooldown_after_halt_sec: 300   # Cooldown after risk halt
+
+  # Fat Finger Protection
+  max_price_deviation_pct: 0.03  # Max 3% price deviation from market
+
+  # Kill Switch
+  max_network_latency_ms: 1500   # Kill switch latency threshold
+  heartbeat_timeout_sec: 15      # Heartbeat timeout
+
+# Trading Configuration
+trading:
+  # Order settings
+  order_type: limit           # limit or market
+  post_only: true             # Only post maker orders
+  time_in_force: GTC          # Good Till Cancel
+  min_order_notional_usd: 10.0
+  min_order_amount_btc: 0.0001
+
+  # Slippage and fees
+  commission_rate: 0.0004     # 0.04% taker fee
+  maker_fee_rate: 0.0002      # 0.02% maker fee
+  slippage_rate: 0.0002       # 0.02% estimated slippage
+
+  # Order book settings
+  fill_ratio_per_tick: 0.35   # Paper broker fill simulation
+  tick_size: 0.1              # Price tick size
+
+  # Order timeout
+  order_timeout_sec: 0.25
+  max_reprice_attempts: 1
+
+# Data Configuration
+data:
+  # Historical data for warmup
+  warmup_candles: 100
+  # Feature window
+  lookback_window: 30
+  # Data refresh interval
+  refresh_interval_sec: 60
+
+# Logging and Monitoring
+logging:
+  level: INFO
+  # Log file paths
+  trade_log: logs/paper_trading_trades.log
+  system_log: logs/paper_trading_system.log
+  risk_log: logs/paper_trading_risk.log
+
+  # Trade logging
+  log_every_trade: true
+  log_every_signal: true
+  log_orderbook_snapshots: false
+
+  # Metrics export
+  metrics_enabled: true
+  metrics_interval_sec: 60
+
+# Alert Configuration
+alerts:
+  # Enable/disable alerts
+  enabled: true
+
+  # Alert channels
+  channels:
+    console: true
+    file: true
+    # webhook: false  # Enable for production
+
+  # Alert thresholds
+  thresholds:
+    drawdown_warning: 0.03    # 3% drawdown warning
+    drawdown_critical: 0.05   # 5% drawdown critical
+    daily_loss_warning: 0.02  # 2% daily loss warning
+    position_warning: 0.25    # 25% position warning
+
+# Session Configuration
+session:
+  # Trading hours (UTC)
+  start_hour: 0
+  end_hour: 24
+  # Days of week (1=Monday, 7=Sunday)
+  trading_days: [1, 2, 3, 4, 5, 6, 7]
+
+  # Auto-start on initialization
+  auto_start: false
+
+  # Session persistence
+  save_state_interval_sec: 300
+  state_file: logs/paper_trading_state.json
+
+# Emergency Configuration
+emergency:
+  # Emergency stop enabled
+  enabled: true
+
+  # Emergency stop triggers
+  triggers:
+    max_loss_usd: 500         # Emergency stop at $500 loss
+    max_consecutive_losses: 5 # Emergency stop after 5 consecutive losses
+    api_error_threshold: 3    # Emergency stop after 3 API errors
+
+  # Recovery settings
+  auto_recovery: false
+  recovery_delay_sec: 300

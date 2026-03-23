@@ -1,0 +1,37 @@
+{
+  "change_id": "2026-03-11-phase7-regime-recommendations",
+  "created_at": "2026-03-11T16:25:00+08:00",
+  "summary": "Promote range_reversion into the formal replay grid and add automatic per-regime parameter recommendations to the JSON and Markdown replay reports.",
+  "scope": ["backend", "tests", "reports"],
+  "modules_changed": [
+    "backend/execution/replay_grid_report.py",
+    "backend/tests_replay_grid_report.py",
+    "backend/tests_replay_grid_logic.py"
+  ],
+  "contracts_changed": [],
+  "breaking_change": false,
+  "requires_restart": [
+    "service_executor"
+  ],
+  "requires_migration": false,
+  "requires_replay": true,
+  "artifacts": [
+    "backend/reports/daily/replay_grid_report_20260311_081955.json",
+    "backend/reports/daily/replay_grid_report_20260311_081955.md",
+    "backend/reports/daily/latest_replay_grid_report.json",
+    "backend/reports/daily/latest_replay_grid_report.md"
+  ],
+  "observations": [
+    "The formal replay grid now covers baseline, trending_breakout, choppy_reversal, and range_reversion.",
+    "The report now emits a recommendation block per regime before the raw table.",
+    "Current scoring is return-first, then fill_rate, then lower cancel_rate and reprice_events."
+  ],
+  "manual_actions": [
+    "Review whether the recommendation scoring is aggressive enough for your deployment preference.",
+    "If you want safer defaults, adjust the recommendation scoring to penalize cancel_rate and reprice_events more heavily."
+  ],
+  "agent_read_hint": [
+    "Read backend/execution/replay_grid_report.py first for the recommendation logic.",
+    "Then inspect backend/reports/daily/latest_replay_grid_report.md to see the rendered summary format."
+  ]
+}

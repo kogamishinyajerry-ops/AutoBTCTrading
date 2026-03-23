@@ -1,0 +1,28 @@
+{
+  "change_id": "2026-03-12-phase18-runtime-baseline-alerts",
+  "created_at": "2026-03-12T09:35:00+08:00",
+  "summary": "Phase 18 runtime alerting: send an immediate executor alert when conservative baseline starts repricing during live execution, with configurable streak threshold and deduplication.",
+  "scope": [
+    "backend",
+    "sync-state"
+  ],
+  "modules_changed": [
+    "backend/service_executor.py",
+    "backend/tests_service_executor_alerts.py"
+  ],
+  "contracts_changed": [],
+  "breaking_change": false,
+  "requires_restart": [
+    "service_executor"
+  ],
+  "requires_migration": false,
+  "requires_replay": false,
+  "manual_actions": [
+    "Restart service_executor so immediate baseline runtime alerts become active.",
+    "Tune BASELINE_ALERT_STREAK_THRESHOLD if the runtime alert is too noisy or too slow."
+  ],
+  "agent_read_hint": [
+    "Read backend/service_executor.py for the runtime baseline alert trigger and deduplication logic.",
+    "Read backend/tests_service_executor_alerts.py for the expected alert threshold behavior."
+  ]
+}

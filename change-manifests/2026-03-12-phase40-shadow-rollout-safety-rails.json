@@ -1,0 +1,46 @@
+{
+  "change_id": "2026-03-12-phase40-shadow-rollout-safety-rails",
+  "created_at": "2026-03-12T23:20:00+08:00",
+  "summary": "Add shadow-rollout safety rails before any real-money rehearsal by making execution_mode explicit, blocking live trading by default, enforcing minimum order thresholds, and separating shadow cluster ledgers from validation-only artifacts.",
+  "scope": [
+    "backend",
+    "ops",
+    "sync-state"
+  ],
+  "modules_changed": [
+    "backend/core/executor.py",
+    "backend/service_executor.py",
+    "backend/service_storage.py",
+    "start_validation_champion_cluster.py",
+    "stop_validation_champion_cluster.py",
+    "start_shadow_champion_cluster.py",
+    "backend/tests_paper_execution.py",
+    "backend/tests_execution_report_context.py",
+    "backend/tests_storage_ledger.py",
+    "backend/tests_service_executor_profile.py",
+    "sync-state/latest_change.json",
+    "sync-state/version_manifest.json",
+    "sync-state/pending_actions.json"
+  ],
+  "contracts_changed": [],
+  "breaking_change": false,
+  "requires_restart": [],
+  "requires_migration": false,
+  "requires_replay": false,
+  "manual_actions": [
+    "Use start_shadow_champion_cluster.py for the next controlled rollout instead of reusing the validation-only ledger path.",
+    "Keep LIVE_TRADING_ENABLED=false until a separate explicit live deployment plan exists."
+  ],
+  "agent_read_hint": [
+    "Read backend/model_registry/current_champion_candidate.json for the current extended_validation_ready champion.",
+    "The new shadow path is still paper-backed; it is designed to separate rollout evidence, not to send live orders.",
+    "execution_mode, live_trading_enabled, min_order_notional_usd, and min_order_amount_btc now flow into execution_context and ledgers."
+  ],
+  "runtime_state": {
+    "current_validation_mode": "validation_only",
+    "next_rollout_mode": "shadow",
+    "shadow_launcher": "start_shadow_champion_cluster.py",
+    "shadow_ledger_path": "backend/reports/daily/shadow_execution_ledger.jsonl",
+    "live_trading_enabled_default": false
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "change_id": "2026-03-12-phase16-baseline-alerting",
+  "created_at": "2026-03-12T09:10:00+08:00",
+  "summary": "Phase 16 alerting: escalate daily notification priority when Conservative Baseline Status degrades from zero-reprice path to reprice-active path.",
+  "scope": [
+    "backend",
+    "sync-state"
+  ],
+  "modules_changed": [
+    "backend/execution/daily_report_job.py",
+    "backend/tests_daily_report_job.py"
+  ],
+  "contracts_changed": [],
+  "breaking_change": false,
+  "requires_restart": [],
+  "requires_migration": false,
+  "requires_replay": false,
+  "manual_actions": [
+    "Review the next daily notification and confirm degraded baseline runs are surfaced as ALERT instead of a normal report title."
+  ],
+  "agent_read_hint": [
+    "Read backend/execution/daily_report_job.py for the notification escalation path.",
+    "Read backend/tests_daily_report_job.py for the degraded baseline alert coverage."
+  ]
+}
